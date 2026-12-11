@@ -1,232 +1,6 @@
 <!DOCTYPE html>
-<!-- KARDEX_VERSION: 2026.12.10.7 -->
-<!-- KARDEX_NOTAS: Inicio: se quitó la fila de Materias; ahora «Evolución de todas las materias» está abierta por defecto y al tocar una mini gráfica se abre esa materia. | En «Evolución de todas las materias», cada mini gráfica muestra el promedio de la materia (el mismo de su tarjeta) en vez del último corte. | Ajustes › Apariencia más compacto: Tipografía y Color propio comparten fila, y Animaciones y Modo lite van lado a lado. | Corregido: el tema seleccionado ya no cambia solo al actualizar. | Ajustes › Apariencia: Tema, Color y Tipografía ahora son ruedas que se desplazan dentro del mismo recuadro, en lugar de abrir un menú aparte. | La gráfica «Evolución de todas las materias» ahora es una cuadrícula de mini gráficas, una por materia, agrupadas por estado y con el color de su estado. Toca una para verla en grande. | Inicio: nueva sección «Evolución por semestre», debajo de «Evolución de todas las materias». Aparece al tener la nota final de 2 semestres y un tercero con al menos 50 % calificado. | El título de la materia ahora va junto a los botones, así se ve más compacto. | El resumen de la materia se destaca y las pestañas pasan a segundo plano. | La gráfica comparativa de materias es más alta. | El nombre de usuario es obligatorio y se usa para identificar los reportes. | Las actualizaciones ahora son obligatorias: la app avisa al abrirse y no deja continuar hasta instalarla. | El PDF incluye una gráfica de evolución por cada materia. | Nuevo botón de configuración en Horario: ahí van las fechas del semestre y un interruptor para recibir avisos de clases en días festivos. | La configuración inicial ahora pide las fechas del semestre (opcional, se pueden cambiar después en Horario). -->
-<!-- KX_V251: Apariencia: Tema, Color y Tipografía pasan a ser ruedas compactas (90 px) integradas donde estaba cada botón; ya no se abre una pestaña/modal aparte. -->
-<!-- KX_V250: «Evolución de todas las materias» rediseñada: en vez de superponer todas las líneas, cada materia tiene su mini gráfica (como la de la materia) agrupadas por estado; el color es el del estado (sin colores de materia) y al tocar una se amplía con sus notas y meta. -->
-<!-- KX_V249: «Exportar semestre» pasa a la sección Datos de Ajustes (junto a Respaldo); sale del despliegue del semestre. -->
-<!-- KX_V248: la configuración de un semestre ya no es otra pantalla: al tocar un semestre en «Mis semestres» se despliega ahí mismo (Nombre, Cortes, Escala, Créditos y meta, Exportar, Borrar); tocarlo otra vez lo pliega. -->
-<!-- KX_V247: la pantalla de un semestre usa el mismo estilo que App, Datos y Ayuda: títulos de sección y tarjetas plegables (Nombre, Cortes, Escala de notas, Créditos y meta; y en «Datos»: Exportar semestre y Borrar semestre). -->
-<!-- KX_V246: Ajustes › Semestres reorganizado. Al tocar un semestre se abre su pantalla con Nombre, Cortes, Escala de notas, Créditos y meta, Exportar y Borrar (antes repartido entre «Configuración» y «Datos del semestre»). Corrige que cambiar la escala borraba las fechas del semestre. -->
-<!-- KX_V245: en «Evolución de todas las materias» el encabezado del grupo usa solo «Aprobadas» o «Reprobadas» cuando todas ya están 100% calificadas, y solo «Aseguradas» o «Perdidas» cuando ninguna lo está; «Aprobadas / Aseguradas» y «Reprobadas / Perdidas» solo si hay mezcla. -->
-<!-- KX_V244: con el semestre 100% calificado, la tarjeta del Inicio (barras y etiqueta) se tiñe de verde si se alcanzó la meta y de rojo si no; antes quedaba azul cuando alguna materia no estaba en estado «ok». -->
-<!-- KX_V243: la configuración inicial se reestructura en cinco pasos numerados (nombre, escala, cortes, fechas del semestre, primera materia). -->
-<!-- KX_V242b: corrige pantalla en blanco al abrir la configuración inicial (dpField aún no estaba cargado en la primera pantalla); ahora se vuelve a dibujar cuando termina de cargar. -->
-<!-- KX_V242: la configuración inicial pide también las fechas de inicio y fin del semestre (opcional); se cambian luego con el engranaje de Horario. -->
-<!-- KX_V241: las fechas del semestre pasaron de «Datos del semestre» a un botón de configuración (engranaje) en la pestaña Horario. Nuevo interruptor «Avisar clases en días festivos» (apagado por defecto; festivos de Colombia). -->
-<!-- KX_V240: los avisos de clases (próximas 4 semanas, aviso inmediato y pendientes ligados a una clase) también respetan la fecha de inicio y fin del semestre; fuera de ese rango no se notifican. Sin fechas, todo igual que antes. -->
-<!-- KX_V239: el semestre tiene fecha de inicio y fin (opcionales, en Datos del semestre). Las clases del horario solo aparecen entre esas fechas (semana, día e Inicio); fuera del rango no se repiten. El Horario muestra el rango y «Semana X de Y». Sin fechas, todo funciona igual que antes. -->
-<!-- KX_V238: las gráficas individuales de cada materia (pantalla, imagen y PDF) usan el color del estado de la materia (verde asegurada/aprobada, azul en curso, naranja difícil, rojo perdida/reprobada, gris sin notas). -->
-<!-- KX_V237: sin datos repetidos cuando un corte tiene una sola nota (imagen y PDF). -->
-<!-- KX_V236: imagen de la materia con letras más grandes y legibles. -->
-<!-- KX_V235: la imagen de la materia usa el mismo formato del PDF. -->
-<!-- KX_V234: textos de ayuda más cortos. -->
-<!-- KX_V233: la imagen de la materia lleva la misma marca de agua del PDF. -->
-<!-- KX_V232: la imagen de la materia se genera en JPG (calidad 92 %) para que tarde menos. -->
-<!-- KX_V231: PDF del semestre: cada materia del detalle empieza en su propia página. -->
-<!-- KX_V230b: gráfica «Evolución de todas las materias»: al seleccionar una materia/estado la línea ya se dibuja (antes quedaba oculta con stroke-dashoffset=L y animation:none). Las líneas atenuadas quedan fijas y visibles. -->
-<!--
-  KX_V230  (parte de KX_V229)
-  - Horario semanal: los pendientes ya no se dibujan como un bloque enorme que aprieta las clases. Si duran 8 h o más (o van de 00:00 a 23:59) aparecen como una etiqueta con chinche en una fila bajo el nombre del día (máx. 2 filas; si hay más, «+N» abre la vista Día). Los pendientes con solo hora de cierre se marcan con una línea y una pestaña en esa hora (si cae fuera del rango visible, pasan a la fila de etiquetas). Los pendientes cortos siguen siendo bloques, pero translúcidos y encima de las clases, sin partirles el ancho.
-  - Horario, vista Día: «Todo el día» y «Cierra HH:MM» en lugar del rango 00:00 – 23:59; los pendientes con solo cierre ahora también aparecen.
-
-  KX_V229  (parte de KX_V228)
-  - Bosque: transición de pantalla más fluida (capas de tarjetas preparadas antes de animar con will-change, salida del contenido viejo con curva más suave, capa de hojas contenida). La barra de luz de tarjeta/nota ya no usa lienzo por cuadro: es un elemento animado por el navegador, con la misma apariencia.
-  - Animaciones: si no has elegido nada en Ajustes, la app ahora respeta «Reducir movimiento» del sistema (antes solo lo hacía con un valor interno que Ajustes nunca guardaba). Si lo activas o desactivas tú en Ajustes › Animaciones, manda tu elección.
-  - Galaxia: más fluida: capas de las tarjetas preparadas antes de animar (will-change) y curvas de salida/entrada más suaves con mayor solapamiento entre contenido viejo y nuevo.
-  - Galaxia: se mantiene el diseño original de la transición de pantalla (se descartó el rediseño de hipersalto), con tiempos al 70 % (~30 % más rápida).
-  - Tema Galaxia: transición ~30 % más rápida (cambio de pantalla y tarjeta/nota): mismos efectos, con tiempos y retardos escalados a 0,7.
-  - Temas Pop y Horizonte: las transiciones (cambio de pantalla y aparición de tarjeta/nota) ya no dibujan en un lienzo cuadro por cuadro. Las franjas de Pop y el amanecer de Horizonte (degradado, línea de horizonte y sol) ahora son elementos animados con transform/opacity del navegador, con la misma estética y tiempos. En Horizonte, en gama baja se omite el filtro de brillo de las tarjetas (queda solo fundido y desplazamiento). Sin lienzo ni lecturas de tamaño por cuadro; si el navegador no soporta animaciones, se usa el modo simple. Cuaderno, Cielo, Lingote, Pizarra, Galaxia, Bosque, Infierno y Océano no cambian.
-
-  KX_V228  (parte de KX_V227)
-  - Tema Bosque: la transición ya no dibuja partículas en un lienzo cuadro por cuadro. Ahora son entre 6 y 13 hojas (según el rendimiento del dispositivo) que cruzan en diagonal con animaciones del navegador, más las mismas entradas y salidas del contenido. Se quitaron las luciérnagas y las estelas de viento. Cielo y Lingote ya usaban dibujos únicos y transformaciones, así que no cambian.
-
-  KX_V227  (parte de KX_V226)
-  - Tema Cuaderno: la esquina de hoja ahora es un pliegue diagonal que se mueve solo con transformaciones (sin recalcular recortes ni degradados en cada cuadro, sin JavaScript durante la animación), para gastar menos batería y GPU. La hoja vieja se recorta con el pliegue, el dorso se dobla con sombra y deja ver la pantalla nueva.
-
-  KX_V226  (parte de KX_V225)
-  - Tema Cuaderno: la transición de pantalla ahora es una esquina de hoja que se levanta en diagonal desde abajo a la derecha: la hoja vieja se recorta, el dorso con cuadrícula se dobla sobre ella con sombra en el pliegue y deja ver la pantalla nueva. Reemplaza el giro 3D de la página completa (sin perspectiva ni capas rotadas), más liviana.
-
-  KX_V225  (parte de KX_V224)
-  - Tema Pop: nueva transición de franjas planas (amarillo, cian y rosa con borde negro) que barren la pantalla en diagonal y descubren el contenido nuevo. Reemplaza la explosión con "¡POW!", las partículas y las rayas. Sin imágenes ni partículas: solo tres polígonos por cuadro, más liviana. Modo lite sin cambios.
-
-  KX_V224  (parte de KX_V223)
-  - Código limpio: se eliminaron comentarios innecesarios (separadores, notas obvias y etiquetas de versiones antiguas dentro del código). Se conservaron los marcadores /*HZ*/, /*ZH*/ y /*HOR*/ y los comentarios que explican el porqué. Sin cambios de funcionamiento ni de diseño.
-
-  KX_V223  (parte de KX_V222)
-  - Adjuntos de pendientes y apuntes: las imágenes grandes (PNG, JPEG o WebP de más de 300 KB) se reducen al adjuntarlas (máx. 2000 px, JPEG al 85 %) para que el respaldo pese mucho menos. Si no baja el peso al menos un 15 %, se guarda el original. PDF y otros archivos no se tocan. Las fotos de evidencias ya se reducían antes. Los adjuntos que ya existían no cambian.
-
-  KX_V222  (parte de KX_V220)
-  - Modo lite: ahora desactiva por completo las transiciones al cambiar de pantalla (antes las cambiaba por un efecto genérico de partículas). Con el modo lite apagado todo queda exactamente como antes. No se borró código.
-
-  KX_V220  (parte de KX_V219)
-  - Ajustes › Avisos › «Próximos avisos» (native.js): ahora cada aviso muestra primero CUÁNDO suena (día y hora en formato am/pm, igual que los selectores) con cuánto falta («hoy», «mañana», «en 3 días»), y debajo QUÉ dirá, entre comillas. Muestra hasta 5 y avisa cuántos más quedan programados. Antes mostraba el texto del aviso arriba y la fecha en 24 h abajo, y «Mañana/Hoy» se confundía con el día de hoy.
-  - APK (native.js): reemplazar también native.js, o instalar KX_V220_native.html desde Actualizar app (sin compilar).
-
-  KX_V219  (parte de KX_V218)
-  - Recorrido guiado: el paso de Inicio ya no dice que ahí se editan o crean semestres, y hay un paso nuevo «Semestres» en Ajustes (crear, editar, borrar y arrastrar para cambiar el orden).
-
-  KX_V218  (parte de KX_V217)
-  - Configuración inicial: el texto de la escala ya no menciona el lápiz del semestre (se quitó en V217); ahora dice dónde cambiarla.
-  - Ajustes › Semestres: más espacio entre los semestres y el botón «Nuevo semestre».
-  - El orden de los semestres ahora se cambia manteniendo presionado un semestre y arrastrándolo (como en una lista de reproducción). Se quitaron las flechas ↑↓ del editor.
-
-  KX_V217  (parte de KX_V216)
-  - Semestres: la barra de arriba (Inicio, Materias, Horario, Pendientes) ahora solo trae el selector. Crear, editar, reordenar y borrar semestres, y exportar, quedaron juntos en Ajustes › Semestres («Mis semestres», «Configuración» y «Exportar semestre»). «Nuevo semestre» sigue en el menú «+».
-  - Borrar un semestre desde Ajustes ya no te saca de Ajustes.
-
-  KX_V216  (parte de KX_V215)
-  - Avisos (Ajustes › Avisos, solo en la app): rediseño para que sea más intuitivo. Arriba hay tres estilos rápidos (Tranquilo, Equilibrado, Insistente) y debajo una fila por aviso, siempre visibles y en el orden en que ocurren: «Con días de anticipación» (y a qué hora), «El mismo día», «Antes de que abra» y «Antes de que cierre». Desaparece el modo «Personalizado»: si tocas un ajuste, el estilo deja de marcarse y todo queda a la vista. Nueva sección «Próximos avisos» que muestra los siguientes avisos que quedaron programados.
-  - Nuevo aviso «Antes de que cierre»: avisa 15 min, 30 min, 1, 2 o 3 horas antes de la hora de cierre de un pendiente (también si solo tiene hora de cierre). Si el pendiente tiene apertura y ese momento cae antes de que abra, se omite. Equilibrado lo trae en 30 min e Insistente en 1 hora; Tranquilo no lo usa.
-  - Formulario del pendiente: el texto de ayuda ahora menciona el aviso de cierre.
-  - APK (native.js): reemplazar también native.js.
-
-  KX_V215  (parte de KX_V214)
-  - Semestres: se rediseñó la ventana de crear y editar semestre. Ahora se organiza en tarjetas: Nombre, Escala de notas (con ayuda en vivo «Se aprueba con 3 de 5 (60%)»), «¿Qué datos tienes?» como dos opciones con descripción (Todas las notas / Solo la nota final) y, al editar, Orden en la lista y la nota final si aplica. Al crear, las tarjetas van numeradas 1-2-3 y el botón dice «Crear semestre». En edición la escala se muestra como dato fijo con el aviso de dónde cambiarla (Ajustes › Configuración).
-
-  KX_V214  (parte de KX_V213)
-  - Pendientes: rediseño del panel de horas. Ahora es una tarjeta «Horas del pendiente» con Abre y Cierra alineados en dos columnas iguales, «Sin apertura» como enlace discreto junto a la etiqueta «Abre» (en lugar de un botón suelto que descuadraba las columnas), papelera para quitar las horas y un resumen en vivo («Dura 2 h», «Solo con hora de cierre» o aviso en rojo si el cierre no es posterior a la apertura). El botón inicial pasó a ser una fila punteada con reloj.
-
-  KX_V213  (parte de KX_V212)
-  - Evolución de todas las materias (Inicio): al abrir la gráfica ya no da un salto. El desplazamiento de la pantalla ahora va sincronizado con la animación de apertura de la tarjeta (misma curva y duración); antes terminaba de desplazarse a mitad de la apertura y se veía un tirón. Además se quitó un cuadro en el que la tarjeta aparecía ya abierta del todo antes de empezar a abrirse (parpadeo): ahora la apertura arranca en el mismo instante del toque.
-
-  KX_V212  (parte de KX_V211)
-  - Pendientes: la hora de apertura ahora es opcional. Se puede poner solo la hora de cierre (p. ej. «cierra 23:59»); el botón pasó a «+ Hora de cierre» y dentro aparece «+ Hora de apertura» (y «Sin apertura» para quitarla). Con solo cierre se muestra «cierra HH:MM», el mismo día indica «(cerrado)» y un pendiente cerrado y sin hacer se marca en rojo; nunca dice «abierto ahora». Se ordenan por la hora de cierre (o de apertura si la tienen). Los datos anteriores (con apertura y cierre) siguen funcionando igual.
-  - Horario: los pendientes con solo hora de cierre no se dibujan como bloque (no tienen duración); siguen viéndose en Pendientes, Inicio, bajo cada clase y en los grupos.
-
-  KX_V211  (parte de KX_V210)
-  - Editar nota: el campo «Nota obtenida» ahora pasa por esc() como el resto de los textos, por si una copia de seguridad importada trae un valor con código.
-  - Revisión: el almacenamiento (localStorage) ya estaba protegido con try/catch en todos sus usos; no requirió cambios.
-
-  KX_V209  (parte de KX_V208)
-  - Créditos (Materias): la tarjeta ya no usa «En juego» en amarillo. Ahora es una barra con un tramo por estado (proporcional a los créditos) y chips con los mismos colores y nombres que las materias: Aseguradas (verde), En curso (azul), Difíciles (amarillo), Sin notas (gris) y Perdidas (rojo). Si hay mínimo de créditos, se marca en la barra.
-  - Gráficas con partículas (todos los temas con efecto): las partículas ya no se adelantan a la línea. Ahora usan el mismo reloj que la animación de la línea (antes arrancaban con un reloj propio y, si el primer cuadro tardaba, quedaban por delante todo el efecto). También la tiza de Pizarra.
-  - Gráficas con efecto: al hacer scroll el efecto ya no se queda quieto en pantalla; ahora va dentro de la tarjeta de la gráfica y se mueve con ella (partículas, tiza y tinta).
-  - APK (native.js): el logo (birrete) aparece en las notificaciones: ícono blanco en la barra de estado y logo grande dentro del aviso.
-
-  KX_V208  (parte de KX_V207)
-  - Océano: transición más corta (~1.4 s en vez de ~2.5 s) y el contenido nuevo aparece mientras sube la ola (sin pantalla vacía) y mucho más ligera en gama baja/media (sin copia de las tarjetas viejas: se deshacen en burbujas sobre el momento; canvas 1x, menos burbujas y ola más simple). Gama alta igual.
-  - Bosque y Océano: el scroll ya no se traba y conservan todo su efecto (el fondo fijo pasa a una capa propia, como Infierno, y las capas animadas van en la GPU).
-  - Evidencias (fotos): ahora se guardan al instante, como los archivos adjuntos, y se comprimen después una por una en segundo plano. Antes se procesaban 3 a la vez antes de mostrarse (lento y con fallos al subir varias).
-
-  KX_V207  (parte de KX_V206)
-  - Horizonte: amanecer, atardecer, anochecer y noche usan el mismo paisaje del día; solo cambian los colores con la hora.
-  - Ayuda: «Recorrido de la app» tiene el mismo estilo que las demás filas.
-
-  KX_V206  (parte de KX_V205)
-  - Recorrido reducido de 16 a 12 paradas.
-  - La lista de pendientes ya no muestra la papelera: borrar está dentro de «Editar pendiente» (con doble toque).
-  - Ayuda: se quitó la lista «Cómo funciona»; queda el botón del recorrido.
-
-  KX_V205  (parte de KX_V204)
-  - Recorrido: nueva parada que muestra cómo los pendientes con hora de apertura y cierre aparecen en el horario.
-
-  KX_V204  (parte de KX_V203)
-  - El tutorial ahora es un recorrido guiado: abre cada pantalla, resalta el elemento y lo explica. Usa un semestre de ejemplo en memoria; no guarda nada ni toca tus datos.
-
-  KX_V203  (parte de KX_V202)
-  - Horizonte de día simplificado y con más contraste: cielo limpio, tres planos de paisaje, tarjetas blancas sólidas y texto azul oscuro. Se quitaron lago, velero, casa, sendero, flores, aves y rayos.
-
-  KX_V202  (parte de KX_V201)
-  - Iconos de línea en lugar de texto: editar (lápiz), borrar/eliminar (papelera), cerrar (✕), adjuntar, cámara, fotos, pendiente y grupo.
-  - Borrar pendientes y quitar notas de un grupo pide un segundo toque.
-
-  KX_V201  (parte de KX_V200)
-  - Lingote: los desplegables, fechas y horas de los formularios ya no son lingotes dorados; son campos oscuros con la flecha/icono en dorado.
-  - Horizonte de día: paisaje con montañas nevadas, lago con velero, campos, casa, pinos, nubes, aves, globo y rayos de sol. Amanecer, atardecer y noche no cambian.
-
-  KX_V200  (parte de KX_V199)
-  - Estilos especiales (Cuaderno incluido): al cambiar de corte en una materia, la gráfica ahora vuelve a dibujarse con su efecto (lápiz) justo cuando la hoja nueva queda a la vista. Antes aparecía ya dibujada porque el cambio de corte no marcaba la gráfica para animarse.
-  - Galaxia: transición de hiperespacio aligerada. Ya no usa canvas ni un bucle por cuadro: las estelas, el destello y la onda son elementos animados con transform/opacity (compositor). En gama baja ya no se clona la página anterior y hay menos estelas; en gama media/alta se mantiene la absorción de lo anterior hacia el centro.
-  - Logo de la app (birrete): favicon, apple-touch-icon incrustados, manifest.webmanifest e íconos en la carpeta icons/ (192/512, maskable, .ico).
-  - APK: ya no se piden a Google las fuentes que vienen incluidas en la app (Lora, Fredoka y Cormorant en los pesos incluidos); «Legible» (Atkinson) sigue pidiéndose en línea.
-  - APK: la tarjeta «Avisos» de Ajustes ahora ofrece perfiles (Tranquilo, Equilibrado, Insistente) y «Personalizado»; el aviso de apertura solo aparece si hay pendientes con hora de apertura. El formulario del pendiente explica ese aviso (solo en la app).
-  Próxima versión: KX_V201.
-
-  KX_V194  (parte de KX_V193, 25/11/2026)
-  - El color de la materia ahora solo se muestra en el Horario y en la gráfica «Evolución de todas las materias», y es el mismo en ambos (incluido el reemplazo automático cuando choca con el color de estado). Se quitó el punto de color de la materia en «Clases de hoy» (Inicio).
-  Próxima versión: KX_V195.
-
-  KX_V193  (parte de KX_V192, 25/11/2026)
-  - Horario: los pendientes con hora de apertura y cierre ahora también se muestran en el Horario (vista Semana y vista Día), en el día de la semana actual que corresponde a su fecha. Aparecen como un bloque con 📌, del color de su materia y con la línea izquierda del color de estado de la materia (igual que las clases); al tocarlo se abre el pendiente. Si se cruzan con una clase, comparten el espacio lado a lado. Se amplía el rango de horas y los días (Sáb/Dom) si hace falta.
-  Próxima versión: KX_V194.
-
-  KX_V192  (parte de KX_V191, 25/11/2026)
-  - Pendientes: nueva opción «+ Hora de apertura y cierre» (opcional, requiere fecha). Sirve para parciales o entregas que abren y cierran a cierta hora. Se muestra en Pendientes, Inicio > «Lo que sigue», bajo cada clase y en los pendientes de un grupo; el mismo día indica «abierto ahora» o «cerrado» (y un pendiente cerrado y sin hacer se marca en rojo). Los pendientes del mismo día se ordenan por hora de apertura. Los datos anteriores siguen funcionando igual.
-  Próxima versión: KX_V193.
-
-  KX_V191  (parte de KX_V190, 25/11/2026)
-  - Editar/Nueva clase: la etiqueta «Salón o nota (opcional)» ahora dice «Salón o apunte (opcional)».
-  Próxima versión: KX_V192.
-
-  KX_V189  (parte de KX_V188, 25/11/2026)
-  - Tutorial rediseñado: barra de progreso por pasos (tocable), categoría de cada paso, ilustración, texto corto y un consejo; navegación también deslizando o con las flechas. Contenido actualizado (13 pasos): estados y colores, evidencias, apuntes, horario (tocar/mantener, horas comprimidas), gráficas, diez estilos especiales, exportar y compartir.
-  Próxima versión: KX_V190.
-
-  KX_V188  (parte de KX_V186, 25/11/2026)
-  - Cuaderno: efecto de las gráficas rediseñado. Un lápiz dibuja a mano la línea (trazo de tinta con ligera variación y temblor), hace un círculo a mano en cada punto con una pequeña mancha de tinta, y el dibujo queda fijo como imagen al terminar. Sin partículas sueltas.
-  - Corregido un cierre/crash: el cambio de clases del SVG al terminar volvía a disparar la animación en bucle; ahora usa un atributo data-ci.
-  - No incluye el rediseño de Pizarra de KX_V187 (se había hecho por error en lugar de Cuaderno).
-  Próxima versión: KX_V189.
-
-  KX_V186  (parte de KX_V185, 25/11/2026)
-  - Gráficas en Pizarra y Lápiz: la región del filtro ahora es fija (userSpaceOnUse). Antes, un tramo plano (p. ej. 3.50 → 3.50) tenía altura 0 y el filtro lo hacía desaparecer, por eso la línea no llegaba al último corte. Además se suavizó el desgaste de tiza para que la línea no se rompa en fragmentos al repetir la animación.
-  Próxima versión: KX_V187.
-
-  KX_V185  (parte de KX_V184, 24/11/2026)
-  - Horario semanal: intensidad intermedia entre V183 y V184 (color de la materia mezclado ~50% con el fondo de la tarjeta, texto del color normal del tema, sin sombra).
-  Próxima versión: KX_V186.
-
-  KX_V184  (parte de KX_V183, 24/11/2026)
-  - Horario semanal: bloques con color vivo (degradado del color de la materia) y texto blanco, o oscuro si el color es muy claro.
-  Próxima versión: KX_V185.
-
-  KX_V183  (parte de KX_V182, 24/11/2026)
-  - Horario semanal: bloques con fondo translúcido del color de la materia y línea de estado a la izquierda; las horas sin clases en ningún día se comprimen (⋯); cuadrícula más tenue y columna de hoy con fondo suave. Los temas especiales conservan su estilo.
-  Próxima versión: KX_V184.
-
-  KX_V182  (parte de KX_V181, 24/11/2026)
-  - Horario: ninguna materia (ni actividad sin materia) comparte color con otra; si dos tienen colores iguales o muy parecidos, a la segunda se le asigna uno distinto. Además sigue evitando el color de estado.
-  Próxima versión: KX_V183.
-
-  KX_V181  (parte de KX_V180, 24/11/2026)
-  - Los colores de reemplazo por contraste con el estado ya no se repiten: cada materia que cambia recibe uno distinto que tampoco coincide con el de otra materia.
-  Próxima versión: KX_V182.
-
-  KX_V180  (parte de KX_V179, 24/11/2026)
-  - Se quitó la franja clara del Horario semanal. Ahora, si el color de la materia es parecido al color de estado de su línea (azul, rojo, naranja, verde), se muestra automáticamente un color que contraste (rosa, morado, turquesa...) en el bloque, el aro de Inicio y el punto de la vista por día. El color elegido no se modifica.
-  Próxima versión: KX_V181.
-
-  KX_V179  (parte de KX_V178, 24/11/2026)
-  - Inicio > «Clases de hoy»: el color de la materia ya no es un punto junto al nombre; ahora es un círculo con aro al final de la fila. La línea izquierda sigue siendo el estado.
-  - Horario semanal: separador claro entre la línea de estado y el color del bloque, para que no se confundan cuando comparten tono (p. ej. naranja de Cálculo II y Difícil).
-  Próxima versión: KX_V180.
-
-  KX_V178  (parte de KX_V177, 24/11/2026)
-  - Horario: la línea izquierda de cada clase toma el color del estado de su materia (verde Asegurada/Aprobada, azul En curso, naranja Difícil, rojo Perdida/Reprobada, gris Sin notas) en la vista del día, en «Clases de hoy» y en la vista semanal. El color propio de la clase se conserva en un punto junto al nombre (día e Inicio) y en el fondo del bloque (semana). Se quitaron la etiqueta y el punto de estado de KX_V177.
-  Próxima versión: KX_V179.
-
-  KX_V176  (parte de KX_V175, 24/11/2026)
-  - Inicio > «Lo que sigue»: ya no repite los pendientes que aparecen en «Clases de hoy»; muestra los siguientes (sin clase vinculada, de mañana o posteriores).
-
-  KX_V175  (parte de KX_V174, 24/11/2026)
-  - Pendientes: el grupo «Hechos» se separa en «Hechos sin nota» y «Hechos con nota» (los que ya tienen nota registrada).
-
-  KX_V174  (parte de KX_V173, 24/11/2026)
-  - Pendientes: al editar un pendiente ahora se puede cambiar la materia (si cambia, lo seguirán sus apuntes ligados; también funciona al asignarlo a un grupo de la nueva materia). Con nota registrada la materia sigue bloqueada.
-  - Tema Lingote: corregida la superposición al cambiar de pestaña dentro de una pantalla (Notas/Pendientes/Apuntes). El contenido nuevo ahora queda oculto hasta que el barrido pasa por él, sincronizado con la misma curva del barrido (solo opacity, sin costo extra en gama baja).
-
-  KX_V173  (parte de KX_V172, 24/11/2026)
-  - Inicio > "Lo que sigue" ahora siempre abre la pestaña Pendientes (antes abría Apuntes si esa era la última vista usada).
-
-  KX_V172  (parte de KX_V171, 23/11/2026)
-  Cambios respecto a KX_V171:
-  - Tema Bosque: transición ligera (velo de hojas con transform; sin clones ni canvas en gama baja o si va lenta) y menos partículas en gama media/alta.
-  - Bosque gama baja: sin niebla animada y sombras de tarjeta más simples.
-  - Promedio grande del resumen (.hv): color de texto normal salvo en temas especiales.
-  - Tipografía: estándar por defecto (Public Sans); manuscrita solo en Cuaderno, Cielo, Pizarra y Océano.
-  - Ajustes > Apariencia: menú desplegable de tipografía (Estándar, Manuscrita, Serif, Redondeada, Elegante, Legible, Monoespaciada); se guarda en PF.font.
-  - Tema Neón: fondo sin el degradado magenta (--ac2 ahora sigue al acento).
--->
+<!-- KARDEX_VERSION: 2026.12.10.27 -->
+<!-- KARDEX_NOTAS: Configuración inicial: el paso del nombre resalta, los demás pasos son más discretos y los opcionales aún más. | Actualizar app: el aviso de versión nueva muestra solo lo último que cambió, no todo el historial. | Ajustes: títulos de sección discretos, filas con borde tenue y más juntas, y Ayuda más apagada. | Inicio: con el semestre al 100 % la tarjeta principal omite lo repetido (avance y nota final); selector de semestre y botones Agregar más discretos. | Apuntes: la caja de escribir es una línea que se expande al tocarla, Guardar solo se resalta con texto, selectores discretos y la vista previa termina en puntos suspensivos. | Pendientes: «Hechos» se pliegan con su conteo, lo hecho se atenúa, el filtro es más discreto y el botón flotante ya no tapa el último ítem. | Los selectores de fecha, hora y color también se despliegan dentro de su marco, como las ruedas. | Las ruedas de semestre y corte son más discretas para que la mirada vaya primero a la tarjeta de promedio. | El selector de semestre cambia en tiempo real al deslizar la rueda. | Ajustes › Apariencia: Tema, Color y Tipografía quedan siempre abiertos como ruedas compactas. | Los cortes dentro de una materia siempre se muestran como rueda abierta y el corte cambia en tiempo real al deslizar. | Los selectores de lista (materia, etc.) se despliegan dentro de su propio marco como rueda; toca la opción resaltada o fuera para confirmar. | El selector de semestre se despliega dentro de su propio marco como una rueda (igual que Apariencia); toca el semestre resaltado o fuera para confirmar. | El selector de porcentaje se despliega dentro del propio marco del botón (como Tema y Color en Apariencia); se cierra tocando el valor elegido o fuera. | El selector de porcentaje se abre con el mismo ancho del botón, como los de Apariencia. | El selector «Valor dentro del corte (%)» ahora luce como los de Ajustes, con su flecha. | «Evolución de todas las materias» ya no separa por estado: una sola cuadrícula ordenada por la atención que necesita cada materia (Difíciles, En curso, Sin notas, Aseguradas, Perdidas), con el color de cada gráfica según su estado. | Ajustes › Apariencia: Tema, Color y Tipografía son botones que se despliegan al tocarlos; el color propio está dentro de Color. | Corregido: la app ya no vuelve a una versión anterior ni pide la configuración inicial después de actualizar. | «Evolución de todas las materias» ahora se abre solo al tocarla. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -241,7 +15,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kardex">
 <title>Kardex</title>
-<!-- Kardex -->
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>:root{--bg:#f2f5f6;--grid:color-mix(in srgb,var(--ac) 14%,var(--bg));--card:#fff;--tx:#14212b;--mu:#526072;--bd:#dbe3e8;--ink:color-mix(in srgb,var(--ac) 80%,#000);--ac:#000000;--btx:#fff;--hl:color-mix(in srgb,var(--ac) 20%,var(--card));--ok:#1b8a4b;--okb:#e3f4e8;--no:#c0392b;--nob:#fbe6e3;--wa:#a96a00;--wab:#fff3cf;--hd:"Public Sans",Inter,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--grid:color-mix(in srgb,var(--ac) 14%,var(--bg));--card:#141414;--tx:#ededed;--mu:#a3a3a3;--bd:#2e2e2e;--ink:color-mix(in srgb,var(--ac) 60%,#fff);--ac:#ffffff;--btx:#0a0a0a;--hl:color-mix(in srgb,var(--ac) 28%,var(--card));--ok:#58c887;--okb:#14301f;--no:#ef7b6d;--nob:#3a1a17;--wa:#e0a63a;--wab:#3a2e10}}:root[data-theme="dark"]{--bg:#0a0a0a;--grid:color-mix(in srgb,var(--ac) 14%,var(--bg));--card:#141414;--tx:#ededed;--mu:#a3a3a3;--bd:#2e2e2e;--ink:color-mix(in srgb,var(--ac) 60%,#fff);--ac:#ffffff;--btx:#0a0a0a;--hl:color-mix(in srgb,var(--ac) 28%,var(--card));--ok:#58c887;--okb:#14301f;--no:#ef7b6d;--nob:#3a1a17;--wa:#e0a63a;--wab:#3a2e10}:root:not([data-sp]):not([data-theme="neon"]){--grid:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}body{margin:0;color:var(--tx);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;font-family:var(--bf,"Public Sans",Inter,system-ui,sans-serif);font-size:.95rem;line-height:1.45}main{max-width:620px;margin:0 auto;padding:14px 12px 28px}h1{font:400 2.1rem/1 var(--hd);margin:4px 0 14px;color:var(--ink)}h2,.sec>b{font:400 1.25rem/1.1 var(--hd);color:var(--ink);margin:0}.card{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:12px;margin-bottom:12px;box-shadow:3px 3px 0 var(--bd)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:7px 9px;min-width:0}input:focus,button:focus-visible{outline:2px solid var(--hl);outline-offset:1px}button{font:inherit;font-weight:600;cursor:pointer;border:1.5px solid var(--ink);border-radius:3px;padding:7px 12px;background:var(--ac);color:var(--btx)}button.g{background:transparent;color:color-mix(in srgb,var(--tx) 85%,var(--card));border-color:color-mix(in srgb,var(--mu) 55%,var(--card));padding:5px 9px}.ch{background:var(--card);color:var(--tx);padding:5px 10px;font-size:.88rem}.ch.on{background:var(--hl);color:var(--tx)}.sw{width:28px;height:28px;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--ink)}.sw.on{box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--ink)}.tab{font:400 1.1rem var(--hd);white-space:nowrap;background:var(--bd);color:var(--tx);border:1.5px solid var(--ink);border-radius:6px 6px 0 0;padding:5px 12px 4px}.tab.on{background:var(--card);color:var(--ink);border-bottom-color:var(--card)}.tab i{font-style:normal;margin-right:6px;font-weight:700}.mok{color:var(--ok)}.mno{color:var(--no)}.mpl{color:var(--mu)}#tabs:empty{display:none}#tabs:not(:empty)+#view>.card:first-child{border-top-width:0;border-radius:0 0 3px 3px}label{font-size:.75rem;color:var(--mu);display:block;margin-bottom:2px;font-weight:600}.ln{display:flex;align-items:baseline;gap:6px;padding:2px 0}.ln i{flex:1;min-width:12px;border-bottom:1.5px dotted var(--mu);transform:translateY(-3px)}.ln b{font-variant-numeric:tabular-nums}.msg{border-left:4px solid;padding:8px 11px;margin-top:10px;font-size:.9rem;font-weight:600}.msg.ok{background:var(--okb);color:var(--ok)}.msg.no{background:var(--nob);color:var(--no)}.msg.wa{background:var(--wab);color:var(--wa)}.ev{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1.5px dashed var(--bd)}.ev>div,.ev>div>div{min-width:0}.ch.at{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:left}.ev small,.mu{color:var(--mu)}.mu{font-size:.85rem}summary{cursor:pointer;font:400 1.3rem var(--hd);color:var(--ink)}.lim summary{font:600 .85rem "Public Sans",Inter,system-ui,sans-serif;color:var(--mu);margin:4px 0}.sec{padding:10px 0;border-top:1.5px dashed var(--bd)}summary+.sec{border-top:0}:root[data-theme="neon"]{--bg:#07060f;--card:#0e0c1c;--tx:#f2eeff;--mu:#a79fcf;--ac:#19f0ff;--btx:#05040c;--grid:color-mix(in srgb,var(--ac) 10%,var(--bg));--bd:color-mix(in srgb,var(--ac) 30%,var(--bg));--ink:color-mix(in srgb,var(--ac) 70%,#fff);--hl:color-mix(in srgb,var(--ac) 24%,var(--card));--ok:#39ff88;--okb:#06240f;--no:#ff4d7a;--nob:#2a0814;--wa:#ffd23f;--wab:#2a2106}:root[data-theme="neon"] .card{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent),0 0 16px color-mix(in srgb,var(--ac) 45%,transparent)}:root[data-theme="neon"] h1,:root[data-theme="neon"] h2,:root[data-theme="neon"] summary{text-shadow:0 0 8px var(--ac),0 0 20px color-mix(in srgb,var(--ac) 60%,transparent)}:root[data-theme="neon"] button:not(.g):not(.sw):not(.tab):not(.ch){box-shadow:0 0 10px color-mix(in srgb,var(--ac) 70%,transparent)}:root[data-theme="neon"] .tab.on,:root[data-theme="neon"] .ch.on{box-shadow:0 0 10px color-mix(in srgb,var(--ac) 60%,transparent)}:root[data-theme="neon"] .msg{box-shadow:0 0 10px color-mix(in srgb,currentColor 35%,transparent)}:root[data-theme="neon"] input:focus{box-shadow:0 0 8px var(--ac);outline-color:var(--ac)}.ev small.mno{color:var(--no)}.ev small.mwa{color:var(--wa)}input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--ac)}:root[data-theme="dark"],:root[data-theme="neon"]{color-scheme:dark}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}:root[data-hacker]{--hd:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;--bg:#010a03;--card:#03110a;--tx:#b8ffcb;--mu:#5fbf7e}:root[data-hacker] body{font-family:var(--hd);letter-spacing:.01em}:root[data-hacker] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,255,65,.045) 0 1px,transparent 1px 3px)}:root[data-hacker] h1,:root[data-hacker] h2,:root[data-hacker] summary{text-shadow:0 0 6px var(--ac),0 0 22px var(--ac)}:root[data-hacker] h1::before{content:"$ ";opacity:.7}:root[data-hacker] h2::before{content:">";opacity:.7}:root[data-hacker] h1::after{content:"█";margin-left:6px;animation:bl 1s steps(2,start) infinite}@keyframes bl{to{visibility:hidden}}@media (prefers-reduced-motion:reduce){:root[data-hacker] h1::after{animation:none}}main{padding:12px 12px 150px}h1{margin:6px 0 12px}main>h2{margin:18px 0 6px}.card h2{margin-top:0}select{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:7px 9px;min-width:0}.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:40}.nav button{flex:1;background:transparent;color:var(--mu);border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;font-size:.78rem;font-weight:600}.nav button.on{color:var(--ink);background:var(--hl)}.fab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;padding:13px 18px;border-radius:999px;font-size:1rem;box-shadow:3px 3px 0 var(--bd)}.big{width:100%;padding:12px;font-size:1rem;margin-top:12px}.big2{font:400 2rem/1 var(--hd);color:var(--ink)}.sp{justify-content:space-between;flex-wrap:nowrap}.sc{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:12px;margin-bottom:10px;box-shadow:3px 3px 0 var(--bd);cursor:pointer}.sc .nm{font:400 1.35rem/1.1 var(--hd);color:var(--ink)}.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;border:1.5px solid currentColor;white-space:nowrap}.pill.ok{background:var(--okb);color:var(--ok)}
 .pill.in{background:color-mix(in srgb,#2563eb 14%,transparent);color:color-mix(in srgb,#2563eb 70%,var(--tx))}.pill.no{background:var(--nob);color:var(--no)}.pill.wa{background:var(--wab);color:var(--wa)}.pill.mu{color:var(--mu)}.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.t3>div{border-radius:3px;padding:10px 4px;text-align:center;font-size:.8rem;font-weight:700;border:1.5px solid currentColor}.t3 b{display:block;font:400 1.7rem/1.1 var(--hd)}.t3 .ok{background:var(--okb);color:var(--ok)}.t3 .wa{background:var(--wab);color:var(--wa)}.t3 .no{background:var(--nob);color:var(--no)}.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;background:var(--card);color:var(--tx);display:flex;flex-direction:column;align-items:center;padding:8px 4px}.seg button.on{background:var(--hl)}.seg small{color:var(--mu);font-weight:700}.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center;z-index:100}.sheet{background:var(--card);border:1.5px solid var(--ink);border-radius:12px 12px 0 0;width:100%;max-width:620px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}.sheet label{margin-top:10px}.sheet .row{justify-content:flex-end;margin-top:14px}.dg{background:var(--no);color:#fff}.back{background:transparent;color:var(--ink);border:0;padding:4px 0;font-size:1rem}.crow{display:flex;gap:6px;align-items:center;margin-bottom:8px}.crow input:first-child{flex:1}.crow input.p{width:72px}.empty{text-align:center;padding:22px 14px}ol.mu{padding-left:20px;margin:6px 0}:root[data-theme="neon"] .sc{box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent),0 0 16px color-mix(in srgb,var(--ac) 45%,transparent)}.col{display:flex;flex-direction:column;gap:6px}.ev small.mok{color:var(--ok)}button.big{padding:12px;font-size:1rem}.big small{font-weight:400;opacity:.85}.chs{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}.chs .ch{white-space:nowrap}.seg button{white-space:nowrap;font-size:.9rem}.ev .mu{white-space:nowrap}#ctt .pill{display:block;white-space:normal;border-radius:6px;padding:6px 10px;margin-top:4px}.cp{padding:10px 12px;margin-bottom:8px}.cp h2{font-size:1.15rem;margin:0 0 4px}.cp>summary{font-size:1.15rem;margin:0}.cp[open]>summary{margin-bottom:6px}.cp .mu{margin:2px 0 8px;font-size:.82rem}.cp .crow{margin-bottom:6px}.cp .crow input{padding:5px 8px}.cp ol.mu{margin:0}.cp .sec b{font:400 1.1rem/1.1 var(--hd);color:var(--ink)}#app>h1:first-child{margin:2px 0 8px}.cp{padding:8px 11px;margin-bottom:7px}.cp h2{font-size:1.1rem;margin:0 0 2px}.cp>summary{font-size:1.1rem;line-height:1.2}.cp[open]>summary{margin-bottom:4px}.cp .mu{margin:0 0 6px;font-size:.78rem;line-height:1.3}.cp label{font-size:.7rem;margin-bottom:1px}.cp input,.cp select{padding:4px 7px;font-size:.88rem}.cp button{padding:4px 10px;font-size:.88rem}.cp .crow{gap:5px;margin-bottom:4px}.cp .crow input.p{width:58px}.cp .sec{padding:6px 0 0;margin-top:6px!important}.cp .row{gap:6px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.g2 input{width:100%!important}.ctr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.ctr #ctt{flex:1;min-width:0}.ctr #ctt .pill{margin-top:0;padding:3px 8px;font-size:.74rem}.ctr>button{white-space:nowrap;margin:0!important}.cp .sw{width:24px;height:24px;border-width:2px}.cp .sw.on{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}.cp .ch{padding:4px 9px;font-size:.84rem}#skyc{display:none}:root[data-sp][data-sp="1"] #skyc{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}#skyc .cl{position:absolute;left:0;will-change:transform;animation:cld linear infinite}#skyc .cl svg{display:block;width:100%;height:auto}@keyframes cld{from{transform:translate3d(-240px,0,0)}to{transform:translate3d(calc(100vw + 240px),0,0)}}:root[data-sp][data-sp="2"],:root[data-sp][data-sp="3"],:root[data-sp][data-sp="6"]{--ok:#4ade80;--okb:#14301f;--no:#f08a7e;--nob:#3a1a17;--wa:#fbbf24;--wab:#3a2e10;color-scheme:dark}:root[data-sp][data-sp="1"]{--bg:#6fa8e6;--card:rgba(255,255,255,.86);--tx:#1f3358;--mu:#566b90;--bd:rgba(70,130,210,.35);--ink:#2a58a3;--grid:transparent;--hl:#dcecff;--ok:#1d7a3c;--okb:#e3f4e8;--no:#c0392b;--nob:#fbe6e3;--wa:#8a5a00;--wab:#fff3cf;color-scheme:light}:root[data-sp][data-sp="1"] body{background-attachment:fixed;background-size:auto;background-image:linear-gradient(180deg,#4a86d2 0%,#6fa8e6 45%,#a9d0f3 80%,#cfe6f8 100%)}:root[data-sp][data-sp="1"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-repeat:no-repeat,repeat;background-position:right 16px top calc(14px + env(safe-area-inset-top,0px)),0 0;background-size:96px 96px,360px 440px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cg fill='none' stroke='%23f5b53d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M55 6v13M55 91v13M6 55h13M91 55h13M21 21l9 9M80 80l9 9M89 21l-9 9M30 80l-9 9'/%3E%3Cpath stroke-width='3.2' d='M55 36c13-3 24 7 22 20c-2 13-18 19-28 11c-9-8-6-24 6-28c11-3 20 5 18 15c-2 9-13 13-20 8c-6-5-5-13 2-15c6-1 10 3 8 8'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 440'%3E%3Cg fill='%23fff'%3E%3Cpath transform='translate(56 46)' d='M0 -9Q1.5 -1.5 9 0Q1.5 1.5 0 9Q-1.5 1.5 -9 0Q-1.5 -1.5 0 -9Z'/%3E%3Cpath transform='translate(130 214) scale(.7)' d='M0 -9Q1.5 -1.5 9 0Q1.5 1.5 0 9Q-1.5 1.5 -9 0Q-1.5 -1.5 0 -9Z'/%3E%3Cpath transform='translate(70 384)' d='M0 -9Q1.5 -1.5 9 0Q1.5 1.5 0 9Q-1.5 1.5 -9 0Q-1.5 -1.5 0 -9Z'/%3E%3Ccircle cx='20' cy='150' r='1.8'/%3E%3Ccircle cx='205' cy='60' r='1.8'/%3E%3Ccircle cx='330' cy='150' r='1.6'/%3E%3Ccircle cx='110' cy='320' r='1.8'/%3E%3Ccircle cx='290' cy='400' r='1.6'/%3E%3Ccircle cx='190' cy='290' r='1.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath transform='translate(255 96) scale(1.2)' d='M0 -9Q1.5 -1.5 9 0Q1.5 1.5 0 9Q-1.5 1.5 -9 0Q-1.5 -1.5 0 -9Z'/%3E%3Cpath transform='translate(300 330)' d='M0 -9Q1.5 -1.5 9 0Q1.5 1.5 0 9Q-1.5 1.5 -9 0Q-1.5 -1.5 0 -9Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(170 140)' d='M0 6C-12 -2 -6 -11 0 -4C6 -11 12 -2 0 6Z'/%3E%3Cpath transform='translate(320 236)' d='M0 6C-12 -2 -6 -11 0 -4C6 -11 12 -2 0 6Z'/%3E%3Cpath transform='translate(40 292) scale(.8)' d='M0 6C-12 -2 -6 -11 0 -4C6 -11 12 -2 0 6Z'/%3E%3Cpath transform='translate(215 404) scale(.9)' d='M0 6C-12 -2 -6 -11 0 -4C6 -11 12 -2 0 6Z'/%3E%3C/g%3E%3Cpath transform='translate(250 190) scale(1.1)' fill='%23fdf1cf' d='M14 2A12 12 0 0 0 14 26A16 16 0 0 1 14 2Z'/%3E%3C/svg%3E")}:root[data-sp][data-sp="1"] body::after{content:"";position:fixed;left:-600px;right:0;bottom:0;--tw:600px;will-change:transform;height:190px;pointer-events:none;z-index:-1;background-repeat:repeat-x;background-position:0 100%;background-size:600px 190px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 190'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='0' cy='160' r='45'/%3E%3Ccircle cx='70' cy='142' r='49'/%3E%3Ccircle cx='150' cy='158' r='43'/%3E%3Ccircle cx='228' cy='138' r='55'/%3E%3Ccircle cx='310' cy='160' r='45'/%3E%3Ccircle cx='385' cy='140' r='51'/%3E%3Ccircle cx='465' cy='158' r='43'/%3E%3Ccircle cx='540' cy='140' r='49'/%3E%3Ccircle cx='600' cy='160' r='45'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0' cy='160' r='42'/%3E%3Ccircle cx='70' cy='142' r='46'/%3E%3Ccircle cx='150' cy='158' r='40'/%3E%3Ccircle cx='228' cy='138' r='52'/%3E%3Ccircle cx='310' cy='160' r='42'/%3E%3Ccircle cx='385' cy='140' r='48'/%3E%3Ccircle cx='465' cy='158' r='40'/%3E%3Ccircle cx='540' cy='140' r='46'/%3E%3Ccircle cx='600' cy='160' r='42'/%3E%3Crect y='160' width='600' height='30'/%3E%3C/g%3E%3Cg fill='none' stroke='%233a4a6a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M205 148q6 6 12 0M239 148q6 6 12 0M225 158q3 3 6 0'/%3E%3Cpath d='M518 150q6 6 12 0M550 150q6 6 12 0M537 160q3 3 6 0'/%3E%3C/g%3E%3Cg fill='%23ffa6a6' opacity='.75'%3E%3Cellipse cx='200' cy='160' rx='6' ry='4'/%3E%3Cellipse cx='256' cy='160' rx='6' ry='4'/%3E%3Cellipse cx='512' cy='162' rx='6' ry='4'/%3E%3Cellipse cx='562' cy='162' rx='6' ry='4'/%3E%3C/g%3E%3C/svg%3E");animation:mvR 140s linear infinite}@media (prefers-reduced-motion:reduce){:root[data-sp][data-sp="1"] body::after{animation:none}}:root[data-sp][data-sp="1"] h1{color:#fff;text-shadow:0 2px 0 rgba(42,88,163,.55),0 0 14px rgba(255,255,255,.3)}:root[data-sp][data-sp="1"] h1::after{content:"";display:inline-block;width:1.25em;height:.9em;margin-left:.3em;vertical-align:-.08em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M14 38A10 10 0 0 1 14 18A12 12 0 0 1 36 14A11 11 0 0 1 52 22A9 9 0 0 1 50 38Z' fill='%23fff' stroke='%23a8e0d6' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 29q3 3 6 0M36 29q3 3 6 0M31.5 33q1.5 1.5 3 0' fill='none' stroke='%233a4a6a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cellipse cx='22' cy='33' rx='3' ry='2' fill='%23ffa3a3'/%3E%3Cellipse cx='44' cy='33' rx='3' ry='2' fill='%23ffa3a3'/%3E%3C/svg%3E") center/contain no-repeat}:root[data-sp][data-sp="1"] main>h2{display:table;color:var(--ink);background:rgba(255,255,255,.9);border:2px solid #fff;box-shadow:0 0 0 2px rgba(150,222,208,.85);border-radius:999px;padding:2px 14px;margin:20px 0 10px}:root[data-sp][data-sp="1"] main>p.mu{color:#fff;text-shadow:0 1px 2px rgba(20,50,110,.65)}:root[data-sp][data-sp="1"] .card,:root[data-sp][data-sp="1"] .sc{border:2px solid #fff;border-radius:20px 18px 22px 16px/18px 22px 16px 20px;box-shadow:0 0 0 2px rgba(150,222,208,.85),0 8px 20px rgba(24,60,130,.22)}:root[data-sp][data-sp="1"] #tabs:not(:empty)+#view>.card:first-child{border-top-width:0;border-radius:0 0 20px 20px;box-shadow:-2px 0 0 #96ded0,2px 0 0 #96ded0,0 2px 0 #96ded0,0 8px 20px rgba(24,60,130,.22)}:root[data-sp][data-sp="1"] button{border-radius:999px}:root[data-sp][data-sp="1"] input:not([type=checkbox]),:root[data-sp][data-sp="1"] select{border-radius:14px}:root[data-sp][data-sp="1"] .tab{border-color:#fff;border-width:2px;border-radius:16px 16px 0 0;background:rgba(255,255,255,.55)}:root[data-sp][data-sp="1"] .tab.on{background:var(--card);border-bottom-color:transparent}:root[data-sp][data-sp="1"] .back{background:rgba(255,255,255,.9);color:var(--ink);border:2px solid #fff;padding:4px 12px}:root[data-sp][data-sp="1"] .nav{border-top:2px solid #fff;border-radius:22px 22px 0 0;box-shadow:0 -2px 0 rgba(150,222,208,.85);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}:root[data-sp][data-sp="1"] .sheet{background:#fff;border:2px solid #fff;border-radius:26px 26px 0 0;box-shadow:0 -3px 0 rgba(150,222,208,.85)}:root[data-sp][data-sp="1"]::before{content:"";position:fixed;left:-700px;right:0;top:0;--tw:700px;will-change:transform;height:150px;pointer-events:none;z-index:-1;background-repeat:repeat-x;background-size:700px 150px;background-position:0 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 150'%3E%3Cg transform='translate(40 40) scale(1.0)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%233a4a6a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M34 36q4 4 8 0M54 36q4 4 8 0M46 42q2 2 4 0'/%3E%3C/g%3E%3Cg fill='%23ffa6a6' opacity='.75'%3E%3Cellipse cx='30' cy='42' rx='4' ry='2.6'/%3E%3Cellipse cx='66' cy='42' rx='4' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(300 8) scale(0.7)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(500 58) scale(0.85)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%233a4a6a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M34 36q4 4 8 0M54 36q4 4 8 0M46 42q2 2 4 0'/%3E%3C/g%3E%3Cg fill='%23ffa6a6' opacity='.75'%3E%3Cellipse cx='30' cy='42' rx='4' ry='2.6'/%3E%3Cellipse cx='66' cy='42' rx='4' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.96;animation:mvR 110s linear infinite}:root[data-sp][data-sp="1"]::after{content:"";position:fixed;left:0;right:-560px;top:38%;--tw:-560px;will-change:transform;height:130px;pointer-events:none;z-index:-1;background-repeat:repeat-x;background-size:560px 130px;background-position:0 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 130'%3E%3Cg transform='translate(20 48) scale(0.8)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(230 12) scale(0.65)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%233a4a6a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M34 36q4 4 8 0M54 36q4 4 8 0M46 42q2 2 4 0'/%3E%3C/g%3E%3Cg fill='%23ffa6a6' opacity='.75'%3E%3Cellipse cx='30' cy='42' rx='4' ry='2.6'/%3E%3Cellipse cx='66' cy='42' rx='4' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(400 58) scale(1.1)'%3E%3Cg fill='%23bfe6e0'%3E%3Ccircle cx='18' cy='34' r='15'/%3E%3Ccircle cx='38' cy='26' r='23'/%3E%3Ccircle cx='62' cy='28' r='21'/%3E%3Ccircle cx='82' cy='36' r='13'/%3E%3Crect x='11' y='31' width='78' height='18' rx='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='34' r='12'/%3E%3Ccircle cx='38' cy='26' r='20'/%3E%3Ccircle cx='62' cy='28' r='18'/%3E%3Ccircle cx='82' cy='36' r='10'/%3E%3Crect x='14' y='34' width='72' height='12' rx='6'/%3E%3C/g%3E%3Cg fill='none' stroke='%233a4a6a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M34 36q4 4 8 0M54 36q4 4 8 0M46 42q2 2 4 0'/%3E%3C/g%3E%3Cg fill='%23ffa6a6' opacity='.75'%3E%3Cellipse cx='30' cy='42' rx='4' ry='2.6'/%3E%3Cellipse cx='66' cy='42' rx='4' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.92;animation:mvR 80s linear infinite}@media (prefers-reduced-motion:reduce){:root[data-sp][data-sp="1"]::before,:root[data-sp][data-sp="1"]::after{animation:none}}:root[data-sp][data-sp="2"]{--bg:#14171c;--card:rgba(25,28,34,.95);--tx:#eef1f6;--mu:#a1abba;--bd:rgba(255,255,255,.15);--ink:color-mix(in srgb,var(--ac) 60%,#fff);--hl:color-mix(in srgb,var(--ac) 30%,#1b1f26);--hd:Inter,"Public Sans",system-ui,sans-serif;--grid:transparent;--mt1:#f4f7fb;--mt2:#aeb8c6;--mt3:#6c7686}
@@ -597,6 +370,19 @@ input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search
 .twm .twb{top:30px;height:30px}
 .twm .twc{height:90px;padding:30px 0;width:100%}
 .twm .twi{height:30px;font-size:1rem;padding:0 4px;white-space:nowrap;overflow:hidden}
+.tw.twm.cmp{height:72px}.cmp .twb{top:24px;height:24px}.cmp .twc{height:72px;padding:24px 0}.cmp .twi{height:24px;font-size:.9rem}
+.tw.twm.qt{border-color:var(--bd)}.qt .twb{background:color-mix(in srgb,var(--hl) 40%,transparent);border-block:1px solid var(--bd)}.qt .twi{opacity:.75}.qt .twi.sel{font-weight:600;opacity:1}
+.ddp.inl{position:static;z-index:auto;width:100%!important;max-height:none!important;overflow:visible;box-shadow:none;margin:0}
+.hdn>summary{list-style:none;cursor:pointer}.hdn>summary::-webkit-details-marker{display:none}.hdn>summary h2::after{content:" \25BE";font-size:.7em;color:var(--mu)}.hdn[open]>summary h2::after{content:" \25B4"}
+.ev.dn{opacity:.6}.ev.dn .mok{color:var(--mu)}.ev.dn .cbm{opacity:.7}
+.dd:has(#pfs) .ddb,.dd:has(#nss) .ddb,.dd:has(#nfs) .ddb{border-color:var(--bd)}
+.ajh~h2{font-size:.9rem;letter-spacing:.04em;color:var(--mu);margin:18px 0 6px}
+.ajh~details.card{border-color:var(--bd);box-shadow:none;margin-bottom:6px}
+.ajh~h2:last-of-type~details.card>summary{font-size:.95rem;color:var(--mu)}
+.obx>.card{border-color:var(--bd);box-shadow:none;margin-bottom:10px}
+.obx>.card:nth-of-type(1){border-color:var(--ink)}
+.obx>.card h2{font-size:1.05rem;margin-bottom:2px}
+.obx>.card:nth-of-type(n+4) h2{color:var(--mu)}
 .twsw{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px}
 
 .dpw,.dpg{display:grid;grid-template-columns:repeat(7,1fr)}
@@ -779,18 +565,17 @@ button.ibt .ico,span[aria-label=Editar] .ico{margin:0}
 button.ibt.del:not(.dg){color:var(--no)!important;-webkit-text-fill-color:var(--no)}
 button.ibt.del[data-c]{font-weight:700;padding-left:12px!important;padding-right:12px!important}
 </style>
-<script>/* Migración única: copia los datos guardados con el nombre anterior a las claves de Kardex. Se puede borrar después de abrir la app una vez. */
+<script>
 (function(){try{var P=[["notas_","kx_"],["mn_","kx_"]],ks=[],i;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));
-ks.forEach(function(k){P.forEach(function(p){if(k.indexOf(p[0])!==0)return;var n=p[1]+k.slice(p[0].length);if(localStorage.getItem(n)===null){localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}})})}catch(e){}
+ks.forEach(function(k){P.forEach(function(p){if(k.indexOf(p[0])!==0)return;var n=p[1]+k.slice(p[0].length);if(localStorage.getItem(n)===null){localStorage.setItem(n,localStorage.getItem(k))}})})}catch(e){}
 try{if(!window.indexedDB||localStorage.getItem("kx_idb_ok"))return;var o=indexedDB.open("mn_files");o.onupgradeneeded=function(){try{o.transaction.abort()}catch(e){}};o.onerror=function(){};
 o.onsuccess=function(){var d=o.result;if(!d.objectStoreNames.contains("f")){d.close();try{localStorage.setItem("kx_idb_ok","1")}catch(e){}return}
 var tx=d.transaction("f","readonly"),s=tx.objectStore("f"),K=s.getAllKeys(),V=s.getAll();
 tx.oncomplete=function(){d.close();var w=indexedDB.open("kx_files",1);w.onupgradeneeded=function(){if(!w.result.objectStoreNames.contains("f"))w.result.createObjectStore("f")};w.onerror=function(){};
 w.onsuccess=function(){var nd=w.result,t2=nd.transaction("f","readwrite"),st=t2.objectStore("f");K.result.forEach(function(k,j){st.put(V.result[j],k)});
-t2.oncomplete=function(){nd.close();try{localStorage.setItem("kx_idb_ok","1")}catch(e){}try{indexedDB.deleteDatabase("mn_files")}catch(e){}};t2.onerror=t2.onabort=function(){nd.close()}}}}}catch(e){}})();</script>
+t2.oncomplete=function(){nd.close();try{localStorage.setItem("kx_idb_ok","1")}catch(e){}};t2.onerror=t2.onabort=function(){nd.close()}}}}}catch(e){}})();</script>
 <script>(function(){var d=document.documentElement,m=navigator.deviceMemory||4,c=navigator.hardwareConcurrency||4;d.setAttribute("data-tier",(m<=3||c<=4)?"0":(m<=4||c<=6)?"1":"2")})()</script>
 <style>
-/* KX_V230: pendientes en el horario semanal */
 .hwk-w{display:flex;flex-direction:column;gap:2px;padding:2px 1px 0;box-sizing:border-box;overflow:hidden}
 .hwk{height:16px;box-sizing:border-box;display:flex;align-items:center;gap:1px;min-width:0;padding:0 3px;border-radius:5px;border:1px solid color-mix(in srgb,var(--bc) 60%,transparent);border-left:3px solid var(--sc,var(--bc));background:color-mix(in srgb,var(--bc) 38%,var(--card));color:var(--tx);font-size:.62rem;font-weight:700;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap}
 .hwk .ico,.hwf .ico{width:9px!important;height:9px!important;margin-right:1px!important;vertical-align:0!important}
@@ -809,9 +594,8 @@ t2.oncomplete=function(){nd.close();try{localStorage.setItem("kx_idb_ok","1")}ca
 .fx-chips{gap:5px;justify-content:flex-start;margin-top:0}
 .fx-foot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:10px 0 4px;background:var(--card);margin-top:12px}
 </style><style>.hwb{border-left:1px solid var(--bc)!important}:root[data-sp="0"] .hwb{border-left-color:var(--bc)!important}</style><style>.hwb b{padding-right:16px}</style><style>#hd{display:grid!important;grid-template-columns:repeat(7,1fr);gap:4px;justify-content:stretch!important}#hd .ch{min-width:0!important;width:100%;padding:8px 0!important;font-size:.8rem;text-align:center}</style><style>
-/* Apariencia compacta */
 .cfw .dd{width:100%!important}
-.cfw .ddb{width:100%;box-sizing:border-box}
+.cfw .ddb{height:40px;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body><div id="bgf" aria-hidden="true"></div>
@@ -836,7 +620,7 @@ function dkOn(){return PF.theme==="dark"||(PF.theme==="auto"&&window.matchMedia&
 function dkb(h){var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||"");if(!m)return h;var r=parseInt(m[1],16)/255,g=parseInt(m[2],16)/255,b=parseInt(m[3],16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,H=0;if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}var S=mx?d/mx:0,V=Math.max(mx,1);var f=function(n){var k=(n+H/60)%6;return V-V*S*Math.max(0,Math.min(k,4-k,1))};return"#"+[f(5),f(3),f(1)].map(function(x){return("0"+Math.round(x*255).toString(16)).slice(-2)}).join("")}
 function neonize(h){var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||"");if(!m)return h;var r=parseInt(m[1],16)/255,g=parseInt(m[2],16)/255,b=parseInt(m[3],16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,H=0;if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}var S=mx?d/mx:0,V=mx;S=S<.08?S:Math.max(S,.55);V=Math.max(V,.95);var f=function(n){var k=(n+H/60)%6;return V-V*S*Math.max(0,Math.min(k,4-k,1))};return"#"+[f(5),f(3),f(1)].map(function(x){return("0"+Math.round(x*255).toString(16)).slice(-2)}).join("")}
 function curAcc(){return isCu()?(PF.theme==="neon"?neonize(PF.ac):PF.ac):acc(ACS[spi()])}
-function acPick(v){PF.ac=v.toLowerCase();ACO=false;savePF();applyPF();renderPF()}
+function acPick(v){PF.ac=v.toLowerCase();ACO=false;PFW=null;savePF();applyPF();renderPF()}
 function acc(a){if(PF.theme==="neon")return a[3];if(dkOn())return a[1]===""?"#ffffff":dkb(a[2]);return a[2]}
 function acn(a){return a[0]}
 var THN={auto:"Autom\u00e1tico",light:"Claro",dark:"Oscuro",neon:"Ne\u00f3n",special:"Especial"};
@@ -857,7 +641,6 @@ function savePF(){try{localStorage.setItem("kx_prefs",JSON.stringify(PF,function
 function tc(){try{var m=document.querySelector('meta[name="theme-color"]'),v=(document.documentElement.hasAttribute("data-day")&&"#6db5ee")||(document.documentElement.getAttribute("data-sp")==="4"&&document.documentElement.style.getPropertyValue("--s0").trim())||getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();if(m&&v)m.setAttribute("content",v)}catch(e){}}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){applyPF()})}catch(e){}
 function btx(c){var n=parseInt(c.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))>150?"#17120a":"#fff"}
-/*HZ*/
 var HZK=[[0,"#050a22","#0a1640","#10245a","#18336e","#203e7c"],[300,"#050a22","#0a1640","#10245a","#18336e","#203e7c"],[370,"#101a4a","#2a2f72","#6a4a8a","#c0607a","#f0966a"],[420,"#4a64b4","#8a8cc8","#e0a0b0","#ffc08a","#ffd9a0"],[510,"#4ea8ee","#7cc6f6","#a8dcfa","#d0ecfc","#eaf6ff"],[750,"#2f8fe0","#5db4f2","#8fd0f8","#bfe6fb","#e2f4ff"],[990,"#4a9ee4","#78bff0","#a6d8f6","#e0eef6","#ffe6c0"],[1085,"#5f86c8","#a39ac8","#f0b090","#ffbf7a","#ffd9a0"],[1150,"#4a4a96","#9a5a98","#e07a6e","#ff9a5a","#ffc070"],[1200,"#272a68","#4a3a86","#8a4a8a","#d8707a","#f09a6a"],[1260,"#0b1236","#121c4c","#18286a","#233a7a","#2a4488"],[1440,"#050a22","#0a1640","#10245a","#18336e","#203e7c"]];
 function hzH(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
 function hzM(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
@@ -880,7 +663,6 @@ o.hn=hzM(C[4],[18,26,44],.7);o.hf=hzM(C[4],[18,26,44],.38);
 o.cl=hzM(hzM(C[4],[255,255,255],.6),hzM(C[3],[120,140,200],.3),st);o.ca=.55*(1-st)+.2*st;
 o.day=hzK((m-440)/50,0,1)*hzK((1070-m)/60,0,1);o.lc=hzLc(m);
 o.tod=m<330?"night":m<480?"dawn":m<1020?"day":m<1170?"sunset":m<1260?"dusk":"night";return o}
-/*ZH*/
 var HZV=["--s0","--s1","--s2","--s3","--s4","--sx","--sy","--sa","--suc","--sug","--mnx","--mny","--mna","--stars","--hf","--hn","--hz","--hza","--cl","--ca","--day"],HZT="";
 function hzLand(c){var p=function(d,f){return"<path d='"+d+"' fill='"+f+"'/>"},t=function(x,y,k){return"<path transform='translate("+x+" "+y+") scale("+k+")' d='M0-34L12-12H6L15 4H2V12H-2V4H-15L-6-12H-12Z' fill='"+c[4]+"'/>"};
 return'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' width='420' height='260'>"+p("M0 128L92 42L152 100L252 14L368 126L420 92V260H0Z",c[0])+p("M252 14L284 45L268 41L256 56L243 40L222 44ZM92 42L114 63L101 60L91 72L82 60L69 64Z",c[1])+p("M0 128C70 98 142 112 214 138S350 142 420 128V260H0Z",c[2])+p("M0 166C92 180 150 150 244 152S370 178 420 166V260H0Z",c[3])+t(318,156,1)+t(342,164,1.35)+t(367,163,.85)+"</svg>")+'")'}
@@ -917,28 +699,32 @@ if(PF.theme==="neon"&&PF.ac==="#b91c1c")h.setAttribute("data-nr","1");else h.rem
 if(PF.anim==="off")h.setAttribute("data-noanim","1");else h.removeAttribute("data-noanim");
 if(PF.lite==="on"){h.setAttribute("data-lite","1");window._lfOn=1}else if(PF.lite==="off"||window._lfOn){h.removeAttribute("data-lite");window._lfOn=0}
 h.style.fontSize=PF.size+"px";fontFor();fontApply();hzApply();tc();var pk=PF.theme+(PF.theme==="special"?spi():"");if(pk!==window._pk){window._pk=pk;clearTimeout(window._ppt);window._ppt=setTimeout(function(){window.perfProbe&&window.perfProbe()},1500)}}
+var PFW=null;function pfOpen(w){PFW=w;renderPF();var e=document.querySelector('#pf .twc[data-w="'+w+'"]');if(e)e.focus({preventScroll:true})}
 function renderPF(){function tb(k,v,l,on,st,al){return '<button class="ch'+(on?' on':'')+'" data-k="'+k+'" data-v="'+v+'"'+(al?' aria-label="'+al+'" title="'+al+'"':'')+(st?' style="'+st+'"':'')+'>'+l+'</button>'}
-function wh(id,lab,its,cur,st){var h='';its.forEach(function(o,i){h+='<div class="twi'+(o.v===cur?' sel':'')+'" role="option" data-i="'+i+'" data-v="'+o.v+'" style="'+(o.st||'')+'">'+(o.pre||'')+o.l+'</div>'});return '<div style="'+(st||'')+'"><label>'+lab+'</label><div class="tw twm"><div class="twb"></div><div class="twc" data-w="'+id+'" tabindex="0" role="listbox" aria-label="'+lab+'">'+h+'</div></div></div>'}
+function wh(id,lab,its,cur,st,ex){var h='';if(0){var c=its.filter(function(o){return o.v===cur})[0]||its[0];return '<div style="'+(st||'')+'"><label>'+lab+'</label><button type="button" class="g" aria-expanded="false" onclick="pfOpen(\''+id+'\')" style="width:100%;margin:0;display:flex;align-items:center;gap:4px;height:40px;padding:0 10px;white-space:nowrap;overflow:hidden"><span style="flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;'+(c.st||'')+'">'+(c.pre||'')+c.l+'</span><span aria-hidden="true">\u25BE</span></button></div>'}
+its.forEach(function(o,i){h+='<div class="twi'+(o.v===cur?' sel':'')+'" role="option" data-i="'+i+'" data-v="'+o.v+'" style="'+(o.st||'')+'">'+(o.pre||'')+o.l+'</div>'});return '<div style="'+(st||'')+'"><label>'+lab+'</label><div class="tw twm cmp"><div class="twb"></div><div class="twc" data-w="'+id+'" tabindex="0" role="listbox" aria-label="'+lab+'">'+h+'</div></div>'+(ex||'')+'</div>'}
 var thI=["auto","light","dark","neon","special"].map(function(k){return{v:k,l:THN[k]}}),
 acI=[0,9,3,7,2,4,8,5,6,1].map(function(i){var a=ACS[i];return{v:a[1],l:PF.theme==="special"?SPN[i]:acn(a),pre:'<i class="twsw" style="background:'+acc(a)+'"></i>'}}),
 fnI=FKEYS.map(function(k){return{v:k,l:FONTS[k][0],st:"font-family:"+FONTS[k][1].replace(/"/g,"'")}});
-if(isCu())acI.push({v:"__cu",l:"Personalizado",pre:'<i class="twsw" style="background:'+curAcc()+'"></i>'});
-document.getElementById("pf").innerHTML='<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:8px;margin-bottom:6px">'+wh("theme","Tema",thI,PF.theme,"flex:1;min-width:0")+wh("ac",PF.theme==="special"?"Estilo":"Color",acI,isCu()?"__cu":(PF.ac||""),"flex:1;min-width:0")+'</div>'
-+(PF.theme!=="special"?'<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:8px;margin-bottom:6px">'+wh("font","Tipografía",fnI,PF.font||"std","flex:1;min-width:0")+'<div class="cfw" style="flex:1;min-width:0"><label>'+(PF.theme==="neon"?"Neón propio":"Color propio")+'</label><div style="margin-top:2px">'+clField("acx",curAcc(),acPick)+'</div></div></div>':'')
-+'<div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:6px"><div style="flex:1;min-width:0"><button type="button" class="tgl" role="switch" aria-checked="'+(PF.anim!=="off")+'" data-k="anim" data-v="'+(PF.anim==="off"?"on":"off")+'"><span class="tgt">Animaciones</span><span class="tgk" aria-hidden="true"></span></button></div><div style="flex:1;min-width:0"><button type="button" class="tgl" role="switch" aria-checked="'+document.documentElement.hasAttribute("data-lite")+'" data-k="lite" data-v="'+(document.documentElement.hasAttribute("data-lite")?"off":"on")+'"><span class="tgt">Modo lite</span><span class="tgk" aria-hidden="true"></span></button></div></div>'+(PF.theme==="neon"||PF.theme==="special"?'<p class="mu" style="margin:0 0 8px;font-size:.8rem">Los temas con efectos pueden cansar al leer. «Modo lite» los reduce.</p>':'')+'<div class="row" style="align-items:center;flex-wrap:nowrap;gap:6px;margin-bottom:2px"><label style="margin:0 4px 0 0">Texto</label>'+tb("size","14","Aa",PF.size===14,"font-size:.75rem;padding:4px 7px","Pequeño")+tb("size","16","Aa",PF.size===16,"padding:4px 7px","Normal")+tb("size","19","Aa",PF.size===19,"font-size:1.1rem;padding:2px 7px","Grande")+'<span style="flex:1"></span><button class="g" data-k="reset" data-v="" style="padding:3px 7px;font-size:.76rem">Restablecer</button></div>';fwInit()}
-function fwInit(){var H=30,ws=document.querySelectorAll("#pf .twc[data-w]");if(!ws.length)return;
+if(PF.theme!=="special")acI.push({v:"__cu",l:"Otro color",pre:'<i class="twsw" style="background:'+(isCu()?curAcc():"conic-gradient(red,yellow,lime,cyan,blue,magenta,red)")+'"></i>'});
+document.getElementById("pf").innerHTML='<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:8px;margin-bottom:6px">'+wh("theme","Tema",thI,PF.theme,"flex:1;min-width:0")+wh("ac",PF.theme==="special"?"Estilo":"Color",acI,isCu()?"__cu":(PF.ac||""),"flex:1;min-width:0",PF.theme!=="special"?'<div class="cfw" style="height:0;overflow:hidden;visibility:hidden">'+clField("acx",curAcc(),acPick)+'</div>':"")+'</div>'
++(PF.theme!=="special"?'<div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:8px;margin-bottom:6px">'+wh("font","Tipografía",fnI,PF.font||"std","flex:1;min-width:0")+'</div>':'')
++'<div class="row" style="flex-wrap:nowrap;gap:22px;margin-bottom:6px"><div style="flex:1;min-width:0"><button type="button" class="tgl" role="switch" aria-checked="'+(PF.anim!=="off")+'" data-k="anim" data-v="'+(PF.anim==="off"?"on":"off")+'"><span class="tgt">Animaciones</span><span class="tgk" aria-hidden="true"></span></button></div><div style="flex:1;min-width:0"><button type="button" class="tgl" role="switch" aria-checked="'+document.documentElement.hasAttribute("data-lite")+'" data-k="lite" data-v="'+(document.documentElement.hasAttribute("data-lite")?"off":"on")+'"><span class="tgt">Modo lite</span><span class="tgk" aria-hidden="true"></span></button></div></div>'+(PF.theme==="neon"||PF.theme==="special"?'<p class="mu" style="margin:0 0 8px;font-size:.8rem">Los temas con efectos pueden cansar al leer. «Modo lite» los reduce.</p>':'')+'<div class="row" style="align-items:center;flex-wrap:nowrap;gap:6px;margin-bottom:2px"><label style="margin:0 4px 0 0">Texto</label>'+tb("size","14","Aa",PF.size===14,"font-size:.75rem;padding:4px 7px","Pequeño")+tb("size","16","Aa",PF.size===16,"padding:4px 7px","Normal")+tb("size","19","Aa",PF.size===19,"font-size:1.1rem;padding:2px 7px","Grande")+'<span style="flex:1"></span><button class="g" data-k="reset" data-v="" style="padding:3px 7px;font-size:.76rem">Restablecer</button></div>';fwInit()}
+function fwInit(){var H=24,ws=document.querySelectorAll("#pf .twc[data-w]");if(!ws.length)return;
 function pos(e){var it=e.children,j,i=0;for(j=0;j<it.length;j++)if(it[j].classList.contains("sel"))i=j;e._u=0;e.scrollTop=i*H}
 ws.forEach(function(e){pos(e);var tm=null,down=false;
 function settle(){if(down||!e._u||!e.clientHeight)return;e._u=0;var n=e.children.length,i=Math.max(0,Math.min(n-1,Math.round(e.scrollTop/H))),v=e.children[i].getAttribute("data-v"),w=e.getAttribute("data-w"),j;for(j=0;j<n;j++)e.children[j].classList.toggle("sel",j===i);
+var cl=e._c;e._c=0;if(w==="ac"&&v==="__cu"){var cb=document.querySelector("#pf .cfw .ddb");if(cb&&!(DDP&&DDP.b===cb))ddOpen(cb);return}if(cl)PFW=null;
 if(w==="font"){if(v!==(PF.font||"std")){PF.font=v;savePF();applyPF()}}
 else if(w==="theme"){if(v!==PF.theme){PF.theme=v;if(v==="special"&&isCu())PF.ac="";savePF();applyPF();renderPF()}}
-else if(w==="ac"){if(v!=="__cu"&&v!==(isCu()?"__cu":(PF.ac||""))){PF.ac=v;savePF();applyPF();renderPF()}}}
+else if(w==="ac"){if(v!=="__cu"&&v!==(isCu()?"__cu":(PF.ac||""))){PF.ac=v;savePF();applyPF();renderPF()}}
+if(cl)renderPF()}
 function later(){clearTimeout(tm);tm=setTimeout(settle,110)}
 e.addEventListener("scroll",later);
 e.addEventListener("touchstart",function(){down=true;e._u=1},{passive:true});e.addEventListener("wheel",function(){e._u=1},{passive:true});e.addEventListener("mousedown",function(){e._u=1});
 e.addEventListener("touchend",function(){down=false;later()},{passive:true});
 e.addEventListener("touchcancel",function(){down=false;later()},{passive:true});
-e.addEventListener("click",function(ev){e._u=1;var t=ev.target.closest(".twi");if(t)e.scrollTo({top:(+t.getAttribute("data-i"))*H,behavior:"smooth"})});
+e.addEventListener("click",function(ev){e._u=1;var t=ev.target.closest(".twi");if(t&&t.getAttribute("data-v")==="__cu"&&t.classList.contains("sel")){setTimeout(function(){var b=document.querySelector("#pf .cfw .ddb");if(b)ddOpen(b)},0);return}if(t&&t.classList.contains("sel")){PFW=null;renderPF();return}if(t)e._c=1;if(t)e.scrollTo({top:(+t.getAttribute("data-i"))*H,behavior:"smooth"})});
 e.addEventListener("keydown",function(ev){var d=ev.key==="ArrowDown"?1:ev.key==="ArrowUp"?-1:0;if(d){e._u=1;ev.preventDefault();e.scrollBy({top:d*H,behavior:"smooth"})}})});
 var d=ws[0].closest("details");if(d&&!d._fw){d._fw=1;d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll("#pf .twc[data-w]").forEach(pos)})}}
 applyPF();
@@ -1049,6 +835,8 @@ if(o&&Array.isArray(o.sems)&&o.sems.length){o.sems.forEach(function(x,i){var n=c
 if(!a.length)return null;
 a.forEach(function(x){if(seen[x.id])x.id=Date.now()+(++SQ);seen[x.id]=1});
 var k=a.find(function(x){return x.id===cu})||a[0];return{sems:a,cur:k.id}}
+try{var g=function(k){return localStorage.getItem(k)},nv=g("notas_v3"),cv=g(CFG.key),mi=g("kx_mirror"),ok=function(r){try{return JSON.parse(r).sems.some(function(x){return x.ob||x.subs.length||x.fin})}catch(e){return false}};
+if(nv&&nv!==cv){if(ok(nv)&&(!ok(cv)||(mi&&nv!==mi))){if(cv)localStorage.setItem("kx_v3_prev",cv);localStorage.setItem(CFG.key,nv)}else if(!mi)localStorage.setItem("kx_v3_apk",nv)}}catch(e){}
 try{var r1=localStorage.getItem(CFG.key);if(r1)DB=loadAll(JSON.parse(r1));
 if(!DB){var r2=localStorage.getItem("kx_v2")||localStorage.getItem("kx_v1");if(r2)DB=loadAll(JSON.parse(r2))}}catch(e){}
 if(!DB){var f0=norm({subs:[]});f0.name=dflt(1,"semestre");DB={sems:[f0],cur:f0.id}}
@@ -1102,9 +890,18 @@ function kxFlush(){if(kxTm){clearTimeout(kxTm);kxTm=null;kxSend(kxSummary())}}
 window.addEventListener("pagehide",kxFlush);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")kxFlush()});
 function save(){if(window.TG)return;try{localStorage.setItem(CFG.key,JSON.stringify({ver:3,cur:S.id,sems:DB.sems}))}catch(e){}}
 var _saveBase=save;save=function(){_saveBase();try{kxDiffLog()}catch(e){};if(!kxUser()){setTimeout(function(){if(!kxUser())kxAskUser()},50)}};
-function semBar(){return '<div class="row" style="gap:6px;flex-wrap:nowrap;margin:0 0 8px"><button class="ch" aria-label="Cambiar de semestre" onclick="pickSem()" style="flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(S.name)+'</span><span style="flex:none">\u25BE</span></button></div>'}
+var SEMW=false;
+function semBar(){if(SEMW){setTimeout(semInit,0);return '<div style="margin:0 0 8px"><div class="tw twm qt"><div class="twb"></div><div class="twc" id="semw" tabindex="0" role="listbox" aria-label="Cambiar de semestre">'+DB.sems.map(function(x,i){return '<div class="twi'+(x===S?" sel":"")+'" role="option" data-i="'+i+'">'+esc(x.name)+'</div>'}).join("")+'</div></div></div>'}
+ return '<div class="row" style="gap:6px;flex-wrap:nowrap;margin:0 0 8px"><button class="ch" aria-label="Cambiar de semestre" onclick="semOpen()" style="border-color:var(--bd);flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(S.name)+'</span><span style="flex:none">\u25BE</span></button></div>'}
+function semOpen(){SEMW=true;render()}
+function semInit(){var e=document.getElementById("semw");if(!e||e._ok)return;e._ok=1;var i=0;DB.sems.forEach(function(x,k){if(x===S)i=k});e._i=i;e.scrollTop=i*30;
+ e.addEventListener("scroll",function(){clearTimeout(e._t);e._t=setTimeout(function(){var k=Math.max(0,Math.min(e.children.length-1,Math.round(e.scrollTop/30)));e._i=k;Array.prototype.forEach.call(e.children,function(x,j){x.classList.toggle("sel",j===k)});var t=DB.sems[k];if(t&&t!==S)swSem(t.id)},90)});
+ e.addEventListener("click",function(ev){var it=ev.target.closest(".twi");if(!it)return;if(it.classList.contains("sel")){semDone();return}e.scrollTo({top:(+it.getAttribute("data-i"))*30,behavior:PF.anim==="off"?"auto":"smooth"})});
+ document.removeEventListener("click",semOut,true);document.addEventListener("click",semOut,true);e.focus({preventScroll:true})}
+function semOut(ev){var e=document.getElementById("semw");if(!e||!e.parentNode.contains(ev.target))semDone()}
+function semDone(){var e=document.getElementById("semw"),k=e?e._i:-1,t=DB.sems[k];document.removeEventListener("click",semOut,true);SEMW=false;if(t&&t!==S)swSem(t.id);else render()}
 function semList(){return '<div id="sml" style="position:relative;display:flex;flex-direction:column;gap:10px;margin:12px 0 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none">'+DB.sems.map(function(x){return '<button type="button" data-sid="'+x.id+'" class="big'+(x===S?'':' g')+'" style="margin:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;touch-action:pan-y" onclick="edSem('+x.id+')"><span>'+esc(x.name)+'<br><small>'+(x.fin?'Solo nota final: '+f(x.fin.g):x.subs.length+' materia'+(x.subs.length===1?'':'s'))+'</small></span><span>'+(x===S?'\u2713':'\u203A')+'</span></button>'}).join('')+'</div>'}
-function edSem(id){if(Date.now()-SMDRAG<600)return;var t=DB.sems.find(function(x){return x.id===id});if(!t)return;if(V.sd===id&&t===S){V.sd=0;render();return}if(t!==S){S=t;CMPH=-1;save()}V.t="aj";V.sd=id;render()}
+function edSem(id){if(Date.now()-SMDRAG<600)return;var t=DB.sems.find(function(x){return x.id===id});if(!t)return;if(V.sd===id&&t===S){V.sd=0;render();return}if(t!==S){S=t;CMPH=-1;V.ev=false;save()}V.t="aj";V.sd=id;render()}
 var SMD=null,SMT=0,SMX=0,SMY=0,SMDRAG=0;
 function smClr(){clearTimeout(SMT);SMT=0}
 function smBegin(y,el){var r=el.getBoundingClientRect();SMD={el:el,box:el.parentNode,off:y-r.top,ch:0};var st=el.style;st.position="relative";st.zIndex="5";st.transition="none";st.boxShadow="0 8px 22px rgba(0,0,0,.45)";if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
@@ -1220,7 +1017,6 @@ var need=ndf(t,pts,rem);
 if(need<=0)return["ok","Aprobada. Mínimo final: "+f(pts)+"."];
 if(need>m+0.00001)return["no","Meta de "+f(t)+" fuera de alcance. Máximo posible: "+f(pts+m*rem/100)+"."];
 return[need>m*0.8?"wa":"ok","Para llegar a "+f(t)+" necesitas "+f(need)+" en lo que falta ("+f(rem)+"%)."]}
-/*HOR*/
 var HRD=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],HRC=["#2563eb","#dc2626","#16a34a","#d97706","#7c3aed","#0891b2","#db2777","#65a30d","#0d9488","#9333ea","#ec4899","#64748b"],HRS=[],HRK=0,HRE=0,HRH=46;
 function hxMix(a,b,f){var p=function(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]},A=p(a),B=p(b),o=A.map(function(v,i){return Math.round(v+(B[i]-v)*f)});return "#"+o.map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("")}
 function stTone(s){var st=stat(s)[0],same=S.subs.filter(function(x){return stat(x)[0]===st}),k=Math.max(0,same.indexOf(s)),n=same.length,base={ok:"#16a34a","in":"#2563eb",wa:"#d97706",no:"#dc2626",mu:"#6b7280"}[st]||"#6b7280",q=n>1?k/(n-1):.5;return q<.5?hxMix(base,"#ffffff",(.5-q)):hxMix(base,"#000000",(q-.5))}
@@ -1251,7 +1047,6 @@ function phHc(t){return !!t&&!!t.d&&typeof t.hb==="number"&&(typeof t.ha!=="numb
 function phTxt(t){if(!phHc(t))return"";var ao=typeof t.ha==="number",s=(ao?"abre "+hrT(t.ha)+", ":"")+"cierra "+hrT(t.hb);if(!t.x&&dleft(t.d)===0){var n=hrNow();if(n>=t.hb)s+=" (cerrado)";else if(ao&&n>=t.ha)s+=" (abierto ahora)"}return s}
 function phLate(t){return phHc(t)&&dleft(t.d)===0&&hrNow()>=t.hb}
 function horPD(d){var n=new Date();n.setHours(0,0,0,0);n.setDate(n.getDate()-hrToday()+d);return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
-/* pendientes sin materia: se guardan en sm.gen (id -1) */
 function genS(sm){var g=sm.gen||(sm.gen={});g.id=-1;g.name="Sin materia";g.evals=[];g.todos=g.todos||[];return g}
 function PSubs(sm){sm=sm||S;return(sm.subs||[]).concat([genS(sm)])}
 function genD(d){var ds=horPD(d),g=genS(S);return g.todos.filter(function(t){return t.d===ds&&!phHc(t)}).map(function(t){return{a:0,b:1439,p:t,s:g}})}
@@ -1315,7 +1110,6 @@ function hrMon(ds){var d=dstr(ds);d.setDate(d.getDate()-(d.getDay()+6)%7);return
 function hrRng(){var a=S.d0,b=S.d1;if(!a&&!b)return"";var f=function(x){return dstr(x).toLocaleDateString("es",{day:"numeric",month:"short",year:"numeric"})},td=horPD(hrToday()),t=a&&b?f(a)+" – "+f(b):a?"Desde "+f(a):"Hasta "+f(b),m="";
 if(a&&td<a)m=" · Aún no empieza";else if(b&&td>b)m=" · Terminó";else if(a&&b)m=" · Semana "+(Math.round((hrMon(td)-hrMon(a))/864e5/7)+1)+" de "+(Math.round((hrMon(b)-hrMon(a))/864e5/7)+1);
 return '<div class="mu" style="margin:-4px 0 8px">'+t+m+'</div>'}
-/* KX_V241: configuración del horario (fechas del semestre + aviso en festivos) */
 function hrFestGet(){try{var r=JSON.parse(localStorage.getItem("kx_native")||"null");return!!(r&&r.fest===true)}catch(e){return false}}
 function hrFestSet(v){if(window.NATIVE&&NATIVE.fest){NATIVE.fest(v);return}try{var r=JSON.parse(localStorage.getItem("kx_native")||"null")||{};r.fest=!!v;localStorage.setItem("kx_native",JSON.stringify(r))}catch(e){}}
 function hrFestTg(b){b.setAttribute("aria-checked",b.getAttribute("aria-checked")!=="true")}
@@ -1480,13 +1274,11 @@ o+=d;
 for(k=0;k<n;k++)o+='<text x="'+xx(k)+'" y="'+(h-(big?12:8))+'" text-anchor="middle" font-size="'+(big?9:8)+'" fill="var(--mu)">'+esc(big?String(S.cortes[k]).slice(0,10):nm[k])+'</text>';
 return o+'</g>'};
 var g="",y=0,t=0;
-ORD.forEach(function(code){var grp=ser.filter(function(r){return r.st===code});if(!grp.length)return;var gOn=CMPG===code,dim=any&&!grp.some(selR),col=0;
-g+='<g class="cst st-'+code+'" opacity="'+(dim?.45:1)+'" onclick="cmpG(\''+code+'\')" style="cursor:pointer"><rect x="0" y="'+y+'" width="'+W+'" height="28" fill="transparent"/><text x="2" y="'+(y+18)+'" font-size="12" font-weight="700" fill="var(--sc)">'+esc(gl(code))+'</text><text x="'+(W-2)+'" y="'+(y+18)+'" text-anchor="end" font-size="11" fill="var(--mu)">'+grp.length+'</text><line x1="0" x2="'+W+'" y1="'+(y+25)+'" y2="'+(y+25)+'" stroke="var(--sc)" stroke-opacity="'+(gOn?1:.4)+'" stroke-width="'+(gOn?2:1)+'"/></g>';
-y+=34;
-grp.forEach(function(r){var big=CMPH===r.i;if(big){if(col===1){y+=CH+GP;col=0}g+=cell(r,0,y,true,t++);y+=EH+GP}else{g+=cell(r,col?CW+GP:0,y,false,t++);if(col){y+=CH+GP;col=0}else col=1}});
-if(col===1)y+=CH+GP;y+=6});
-var H=Math.max(60,y-6);
-return '<details id="cmpd" class="card cp"'+(V.ev!==false||CMPH>=0?' open':'')+' ontoggle="var w=V.ev;V.ev=this.open;if(this.open&&!w)chartOpen(this)"><summary onclick="cmpTap(event,this)">Evolución de todas las materias</summary><div class="mu" style="margin:6px 0 8px">Toca un estado para resaltarlo o una materia para abrirla.</div>'
+var all=[],col=0,AT=["wa","in","mu","ok","no"];AT.forEach(function(code){ser.filter(function(r){return r.st===code}).sort(function(a,b){var x=a.av===null?1e9:a.av-a.tg,y=b.av===null?1e9:b.av-b.tg;return x-y}).forEach(function(r){all.push(r)})});
+all.forEach(function(r){var big=CMPH===r.i;if(big){if(col===1){y+=CH+GP;col=0}g+=cell(r,0,y,true,t++);y+=EH+GP}else{g+=cell(r,col?CW+GP:0,y,false,t++);if(col){y+=CH+GP;col=0}else col=1}});
+if(col===1)y+=CH+GP;
+var H=Math.max(60,y-GP);
+return '<details id="cmpd" class="card cp"'+(V.ev===true?' open':'')+' ontoggle="var w=V.ev;V.ev=this.open;if(this.open&&!w)chartOpen(this)"><summary onclick="cmpTap(event,this)">Evolución de todas las materias</summary><div class="mu" style="margin:6px 0 8px">Toca una materia para abrirla.</div>'
 +'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Evolución del promedio de cada materia"'+(!rmNow()&&!(V.ev||CMPH>=0)?' data-play="1"':'')+' style="display:block;font-family:inherit">'+g+'</svg></details>'}
 function quickNote(){if(!S.subs.length){modSub(0);return}
 if(S.subs.length===1){go('mat',S.subs[0].id);modNote(-1);return}
@@ -1502,7 +1294,7 @@ if(sm&&sm.used>0){var av=sm.pts/(sm.used/100),up=av!==null&&av>=mt-0.00001,mxs=M
 h+='<div class="card hero" data-st="'+hs+'"'+(fin&&pa&&hg&&av<mt-0.00001?' data-meta="no"':'')+'><div class="hrow"><span class="mu">Promedio de lo ya calificado</span>'+'<span class="pill '+hs+'">'+pl+'</span>'+'</div>'
 +'<div class="hrow hb"><span class="big2 hv">'+(av!==null?f(av):'–')+'</span><span class="mu">'+ml+' <b class="hm">'+f(mt)+'</b></span></div>'
 +'<div class="scl"><div class="pbar lg"><i style="width:'+aw.toFixed(1)+'%"></i></div>'+(mt>0?'<b class="tk" style="left:'+tp.toFixed(1)+'%"></b><span class="tkl" style="left:'+Math.max(14,Math.min(86,tp)).toFixed(1)+'%">'+ml+'</span>':'')+'<span class="ax l">0</span><span class="ax r">'+f(mxs)+'</span></div>'
-+'<div class="avn"><div class="mu" style="margin-bottom:8px">'+(fin&&hg&&sm.pts<mt-0.00001?(pa?'Semestre aprobado. ':'')+'Faltaron <b>'+f(mt-sm.pts)+'</b> para la meta.':sm.pts>=mt-0.00001?'Ya alcanzaste '+(hg?'la meta':'el mínimo')+': <b>'+f(sm.pts)+'</b> de '+f(mt)+'.':'Llevas <b>'+f(sm.pts)+'</b> de <b>'+f(mt)+'</b>; te faltan <b>'+f(mt-sm.pts)+'</b>.')+'</div><div class="hrow"><span class="mu">Avance del semestre</span><span class="mu"><b class="avp">'+f(sm.used)+'%</b> calificado</span></div><div class="pbar sm"><i style="width:'+Math.max(0,Math.min(100,sm.used)).toFixed(1)+'%"></i></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div><div class="mu">'+(sm.used<99.9999?'Mínimo posible':'Nota final')+'</div><b class="avp" style="font-size:1.25rem">'+f(sm.pts)+'</b><div class="mu">'+(hg?'Meta: '+f(mt):'Mínimo: '+f(mt))+'</div></div>'+(sm.used<99.9999?'<div style="text-align:right"><div class="mu">Máximo posible</div><b class="avp" style="font-size:1.25rem">'+f(MAXS())+'</b><div class="mu">con '+f(mxs)+' en el resto</div></div>':'')+'</div></div>'+semAdv()+'</div>'}
++((fin&&!(hg&&sm.pts<mt-0.00001))?'':'<div class="avn"><div class="mu" style="margin-bottom:8px">'+(fin&&hg&&sm.pts<mt-0.00001?(pa?'Semestre aprobado. ':'')+'Faltaron <b>'+f(mt-sm.pts)+'</b> para la meta.':sm.pts>=mt-0.00001?'Ya alcanzaste '+(hg?'la meta':'el mínimo')+': <b>'+f(sm.pts)+'</b> de '+f(mt)+'.':'Llevas <b>'+f(sm.pts)+'</b> de <b>'+f(mt)+'</b>; te faltan <b>'+f(mt-sm.pts)+'</b>.')+'</div>'+(fin?'':'<div class="hrow"><span class="mu">Avance del semestre</span><span class="mu"><b class="avp">'+f(sm.used)+'%</b> calificado</span></div><div class="pbar sm"><i style="width:'+Math.max(0,Math.min(100,sm.used)).toFixed(1)+'%"></i></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><div><div class="mu">'+(sm.used<99.9999?'Mínimo posible':'Nota final')+'</div><b class="avp" style="font-size:1.25rem">'+f(sm.pts)+'</b><div class="mu">'+(hg?'Meta: '+f(mt):'Mínimo: '+f(mt))+'</div></div>'+(sm.used<99.9999?'<div style="text-align:right"><div class="mu">Máximo posible</div><b class="avp" style="font-size:1.25rem">'+f(MAXS())+'</b><div class="mu">con '+f(mxs)+' en el resto</div></div>':'')+'</div>')+'</div>')+semAdv()+'</div>'}
 else h+='<div class="card"><div class="mu">'+(hg?'Meta del semestre':'Se aprueba con')+': <b>'+f(mt)+'</b></div><div class="mu" style="margin-top:4px">'+(TC()>0?'Sin notas registradas.':'Faltan los créditos de las materias.')+'</div></div>';
 var tl=[],hs=horShown();PSubs().forEach(function(s){s.todos.forEach(function(t){if(!t.x&&t.d&&!hs[t.id])tl.push([t,s])})});
 tl.sort(function(a,b){return phKey(a[0])>phKey(b[0])?1:-1});
@@ -1514,7 +1306,7 @@ h+='<div class="card" style="cursor:pointer" onclick="V.pv=\'p\';go(\'pen\')"><d
 +(rest>0?'<div class="mu" style="margin-top:4px">+'+rest+' más ›</div>':'')+'</div>'}
 else h+='<div class="card"><div class="mu">Lo que sigue</div><div class="mu" style="margin-top:2px">Sin pendientes con fecha.</div></div>';
 var cc=cmpCard();if(!cc&&S.subs.length){h+='<div class="mu" style="margin-bottom:6px;font-size:.78rem">Materias</div><div class="hsc" style="display:flex;gap:8px;overflow-x:auto;padding:2px 6px 10px 2px;scrollbar-width:none">'+S.subs.slice().sort(function(x,y){return urg(x)-urg(y)}).map(function(s){var p=stat(s),u=U(s),av=u>0?P(s)/(u/100):null;return '<div class="card" style="flex:none;width:150px;margin:0;cursor:pointer" onclick="go(\'mat\','+s.id+')"><span class="pill '+p[0]+'">'+p[1]+'</span><div style="margin-top:6px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(s.name)+'</div><span class="big2">'+(av===null?'–':f(av))+'</span></div>'}).join('')+'</div>';}h+=cc;h+=semEvoCard();
-h+='<div class="mu" style="margin-bottom:4px;font-size:.78rem">Agregar</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">'+[['Nota','quickNote()'],['Pendiente','modPen()'],['Materia','modSub(0)'],['Semestre','modSem(0)']].map(function(a){return '<button class="g" style="padding:10px 2px;font-size:.85rem" onclick="'+a[1]+'">'+a[0]+'</button>'}).join('')+'</div>';
+h+='<div class="mu" style="margin-bottom:4px;font-size:.78rem">Agregar</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">'+[['Nota','quickNote()'],['Pendiente','modPen()'],['Materia','modSub(0)'],['Semestre','modSem(0)']].map(function(a){return '<button class="g" style="padding:10px 2px;font-size:.85rem;border-color:var(--bd);border-width:1px" onclick="'+a[1]+'">'+a[0]+'</button>'}).join('')+'</div>';
 return h}
 function crBar(cb,tot,mn){var K=[["ok","Aseguradas"],["in","En curso"],["wa","Difíciles"],["mu","Sin notas"],["no","Perdidas"]];
 if(!(tot>0))return'<div class="mu" style="margin-top:6px">Agrega créditos a tus materias para ver este resumen.</div>';
@@ -1542,7 +1334,7 @@ var h='<div class="row" style="justify-content:space-between;align-items:center;
 +'<div class="pbar st-'+stat(s)[0]+'" style="margin:8px 0 4px"><i style="width:'+Math.min(100,used)+'%"></i></div><div class="mu">Evaluado el '+f(used)+'%. Falta el '+f(100-used)+'%.</div>'+(s.credits&&TC()>0?'<div class="mu">Vale '+f(SW(s))+'% del semestre ('+s.credits+' de '+TC()+' créditos).</div>':'')+'<div class="msg '+a[0]+'">'+a[1].replace('\n','<br>')+'</div></div>'
 +'<div class="seg">'+[["n","Notas"],["p","Pendientes"+(np?" ("+np+")":"")]].map(function(x){return '<button class="ch'+(x[0]===tb?' on':'')+'" onclick="V.st=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>';
 if(tb==="n"){
-h+='<div class="chs">'+S.cortes.map(function(x,i){return '<button class="ch'+(i===c?' on':'')+'" onclick="pc('+i+')">'+esc(x)+(S.cv[i]?' ('+S.cv[i]+'%)':'')+'</button>'}).join('')+'</div>'
+h+=cortBar(c)
 +'<div class="card">'+(cv?'<div class="mu">Este '+CFG.u+' vale '+cv+'% de la nota final.'+(es.length?' Promedio: '+f(q/(u/100))+'.':'')+'</div>':'<div class="msg wa" style="margin:0">Este '+CFG.u+' no tiene valor asignado. Definirlo en Ajustes.</div>')
 +(es.length?es.map(function(x){var e=x[0],i=x[1];return '<div class="ev" onclick="'+(e.items?'modGroup(':'modNote(')+i+')" style="cursor:pointer"><div><b>'+esc(e.n)+'</b><br><small>'+(e.items?(e.items.length?'Promedio de '+e.items.length+' nota'+(e.items.length>1?'s':'')+': '+f(e.g):'Sin notas'):'Nota: '+f(e.g))+'. Vale '+e.w+'% del '+CFG.u+'.</small>'+evRow(e.at)+'</div><span class="mu" aria-label="Editar">'+IC.ed+'</span></div>'}).join(''):'<div class="mu" style="margin:10px 0 0">Sin notas en este '+CFG.u+'.</div>')+'</div>'
 +(function(){var c2=chart(s,S.cortes,MX());return c2?'<div class="card">'+c2+'<div class="mu">Promedio de cada '+CFG.u+'. Línea roja punteada: meta.</div></div>':''})()}
@@ -1561,7 +1353,7 @@ function ucw(s,c,k){return s.evals.reduce(function(x,e,i){return e.c===c&&i!==k?
 function resv(s,c,tid){return s.todos.reduce(function(x,t){return t.w>0&&!evOf(s,t)&&t.c===c&&t.id!==tid?x+t.w:x},0)}
 function pRow(p){var t=p[0],s=p[1],cl=t.k?(S.hor||[]).find(function(b){return b.id===t.k}):null,k=t.d?dleft(t.d):null,ev=evOf(s,t),late=!t.x&&k!==null&&(k<0||phLate(t)),btn='',gg=gOf(s,t);
 if((t.w>0||gg)&&!ev)btn='<button class="'+(k!==null&&k<=0?'':'g')+'" onclick="modGrade('+s.id+','+t.id+')">Poner nota</button>';
-return '<div class="ev" style="align-items:flex-start"><div style="display:flex;gap:10px;align-items:flex-start;flex:1"><label class="cbx lg" style="margin:2px 0 0"><input type="checkbox" aria-label="Marcar como hecho"'+(t.x?' checked':'')+' onchange="tg('+s.id+','+t.id+')"><span class="cbm"></span></label><div style="flex:1;cursor:pointer" onclick="modPen('+s.id+','+t.id+')"><b'+(t.x?' style="text-decoration:line-through;opacity:.6"':'')+'>'+esc(t.n)+'</b><br><small class="'+(late?'mno':!t.x&&k!==null&&k<=1?'mwa':'')+'">'+esc(s.name)+(gg?', grupo «'+esc(gg.n)+'»':'')+(cl?', clase'+(cl.n.trim().toLowerCase()===s.name.trim().toLowerCase()?'':' «'+esc(cl.n)+'»')+' '+(t.d&&(dstr(t.d).getDay()+6)%7===cl.d?'':HRD[cl.d]+' ')+hrT(cl.a):'')+(t.d?', '+dtxt(t.d)+(phHc(t)?', '+phTxt(t):''):'')+'</small>'+(ev?'<br><small class="mok">Nota registrada: '+f(ev.g)+'</small>':'')+(pNotes(t).length?'<div style="margin-top:4px">'+pNotes(t).map(function(n){return '<button type="button" class="ch at" onclick="event.stopPropagation();modApunte('+n.id+')">'+IC.note+esc(nTitle(n))+'</button>'}).join('')+'</div>':'')+(t.at&&t.at.length?'<div style="margin-top:4px">'+t.at.map(function(a){return '<button type="button" class="ch at" onclick="event.stopPropagation();fOpen('+a.id+')">'+IC.clip+esc(a.n)+'</button>'}).join('')+'</div>':'')+'</div></div>'+(btn?'<div class="col">'+btn+'</div>':'')+'</div>'}
+return '<div class="ev'+(t.x?' dn':'')+'" style="align-items:flex-start"><div style="display:flex;gap:10px;align-items:flex-start;flex:1"><label class="cbx lg" style="margin:2px 0 0"><input type="checkbox" aria-label="Marcar como hecho"'+(t.x?' checked':'')+' onchange="tg('+s.id+','+t.id+')"><span class="cbm"></span></label><div style="flex:1;cursor:pointer" onclick="modPen('+s.id+','+t.id+')"><b'+(t.x?' style="text-decoration:line-through"':'')+'>'+esc(t.n)+'</b><br><small class="'+(late?'mno':!t.x&&k!==null&&k<=1?'mwa':'')+'">'+esc(s.name)+(gg?', grupo «'+esc(gg.n)+'»':'')+(cl?', clase'+(cl.n.trim().toLowerCase()===s.name.trim().toLowerCase()?'':' «'+esc(cl.n)+'»')+' '+(t.d&&(dstr(t.d).getDay()+6)%7===cl.d?'':HRD[cl.d]+' ')+hrT(cl.a):'')+(t.d?', '+dtxt(t.d)+(phHc(t)?', '+phTxt(t):''):'')+'</small>'+(ev?'<br><small class="mok">Nota registrada: '+f(ev.g)+'</small>':'')+(pNotes(t).length?'<div style="margin-top:4px">'+pNotes(t).map(function(n){return '<button type="button" class="ch at" onclick="event.stopPropagation();modApunte('+n.id+')">'+IC.note+esc(nTitle(n))+'</button>'}).join('')+'</div>':'')+(t.at&&t.at.length?'<div style="margin-top:4px">'+t.at.map(function(a){return '<button type="button" class="ch at" onclick="event.stopPropagation();fOpen('+a.id+')">'+IC.clip+esc(a.n)+'</button>'}).join('')+'</div>':'')+'</div></div>'+(btn?'<div class="col">'+btn+'</div>':'')+'</div>'}
 function vPen(){var all=[],pf=V.pf||0;if(pf&&!PSubs().some(function(s){return s.id===pf}))pf=V.pf=0;
 PSubs().forEach(function(s){if(!pf||s.id===pf)s.todos.forEach(function(t){all.push([t,s])})});
 var G=[["Vencidos",[]],["Hoy",[]],["Mañana",[]],["Esta semana",[]],["Próxima semana",[]],["Más adelante",[]],["Sin fecha",[]],["Hechos sin nota",[]],["Hechos con nota",[]]],wk=6-(new Date().getDay()+6)%7;
@@ -1571,9 +1363,9 @@ var h='<h1>'+(V.pv==="a"?'Apuntes':'Pendientes')+'</h1>'+(DB.sems.length>1?'<div
 h+='<div class="seg">'+[["p","Pendientes"],["a","Apuntes"+(S.notes.length?" ("+S.notes.length+")":"")]].map(function(x){return '<button class="ch'+(x[0]===(V.pv==="a"?"a":"p")?' on':'')+'" onclick="V.pv=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>';
 if(V.pv==="a")return h+vNotes();
 if(S.subs.length)h+=ddSel("pfs",[["0","Todas las materias"]].concat(PSubs().map(function(s){return[String(s.id),s.name]})),String(pf),{cb:pfSet,st:"margin-bottom:6px",al:"Filtrar por materia"});
-G.forEach(function(g,i){if(g[1].length){any=true;h+='<h2 style="margin:14px 0 6px'+(i===0?';color:var(--no)':'')+'">'+g[0]+'</h2><div class="card">'+g[1].map(pRow).join('')+'</div>'}});
+G.forEach(function(g,i){if(g[1].length){any=true;if(i>=7)h+='<details class="hdn"'+(V.hdo&&V.hdo[i]?' open':'')+' ontoggle="(V.hdo=V.hdo||{})['+i+']=this.open"><summary><h2 style="display:inline-block;margin:14px 0 6px">'+g[0]+' ('+g[1].length+')</h2></summary><div class="card">'+g[1].map(pRow).join('')+'</div></details>';else h+='<h2 style="margin:14px 0 6px'+(i===0?';color:var(--no)':'')+'">'+g[0]+'</h2><div class="card">'+g[1].map(pRow).join('')+'</div>'}});
 if(!any)h+='<div class="card empty"><b>Sin pendientes</b><p class="mu">Registra exámenes y entregas con fecha.</p></div>';
-return h+'<button class="fab" onclick="modPen()">+ Nuevo pendiente</button>'}
+return h+'<div style="height:84px" aria-hidden="true"></div><button class="fab" onclick="modPen()">+ Nuevo pendiente</button>'}
 function nPen(n){if(!n||!n.p||!n.s)return null;var sb=S.subs.find(function(x){return x.id===n.s});return sb?(sb.todos.find(function(t){return t.id===n.p})||null):null}
 function pNotes(t){return t?S.notes.filter(function(n){return n.p===t.id&&nPen(n)===t}):[]}
 function nTitle(n){var ls=n.x.split("\n").map(function(x){return x.trim()}).filter(Boolean);return n.t||ls[0]||"Apunte"}
@@ -1589,13 +1381,13 @@ function penNotesHTML(s,t){if(!t||s<0)return '';var L=pNotes(t);return '<label>A
 function nSub(n){return n.s?S.subs.find(function(x){return x.id===n.s}):null}
 function nDate(ms){var d=new Date(ms);return d.toLocaleDateString("es",{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("es",{hour:"numeric",minute:"2-digit"})}
 function nRow(n){var sb=nSub(n),c=sb?subCol(sb):"var(--bd)",ls=n.x.split("\n").map(function(x){return x.trim()}).filter(Boolean),ti=n.t||ls[0]||"Apunte",bd=(n.t?ls:ls.slice(1)).join(" · ");
-return '<div class="ev" style="cursor:pointer;border-left:4px solid '+c+';padding-left:10px" onclick="modApunte('+n.id+')"><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(ti)+'</b>'+(bd?'<div class="mu" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word">'+esc(bd)+'</div>':'')+'<small class="mu" style="display:block">'+(sb?esc(sb.name)+' · ':'')+(nPen(n)?IC.pin+esc(nPen(n).n)+' · ':'')+(nGrp(n)?IC.grp+esc(nGrp(n).n)+' · ':'')+(n.at&&n.at.length?IC.clip+n.at.length+' · ':'')+nDate(n.d)+'</small></div></div>'}
+return '<div class="ev" style="cursor:pointer;border-left:4px solid '+c+';padding-left:10px" onclick="modApunte('+n.id+')"><div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(ti)+'</b>'+(bd?'<div class="mu" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-overflow:ellipsis;word-break:break-word">'+esc(bd)+'</div>':'')+'<small class="mu" style="display:block">'+(sb?esc(sb.name)+' · ':'')+(nPen(n)?IC.pin+esc(nPen(n).n)+' · ':'')+(nGrp(n)?IC.grp+esc(nGrp(n).n)+' · ':'')+(n.at&&n.at.length?IC.clip+n.at.length+' · ':'')+nDate(n.d)+'</small></div></div>'}
 function nList(){var nf=V.nf||0,q=(V.nq||"").trim().toLowerCase(),a=S.notes.filter(function(n){if(nf&&n.s!==nf)return false;if(!q)return true;var sb=nSub(n);return (n.t+" "+n.x+" "+(sb?sb.name:"")+" "+(nPen(n)?nPen(n).n:"")+" "+(nGrp(n)?nGrp(n).n:"")).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return b.d-a.d});
 if(!S.notes.length)return '<div class="card empty"><b>Sin apuntes</b><p class="mu">Escribe arriba y pulsa Guardar.</p></div>';
 if(!a.length)return '<div class="card empty"><b>Sin resultados</b><p class="mu">Ningún apunte coincide con la búsqueda.</p></div>';
 return '<div class="card">'+a.map(nRow).join('')+'</div>'}
 function vNotes(){var nf=V.nf||0;if(nf&&!S.subs.some(function(s){return s.id===nf}))nf=V.nf=0;
-var so=[["0","Sin materia"]].concat(S.subs.map(function(s){return[String(s.id),s.name]})),h='<div class="card"><textarea id="nx" rows="3" maxlength="5000" placeholder="Escribe un apunte…" aria-label="Apunte"></textarea><div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center;margin-top:8px">'+(S.subs.length?ddSel("nss",so,String(nf),{st:"flex:1;min-width:0",al:"Materia del apunte"}):'<span class="mu" style="flex:1">Sin materias para asociar.</span>')+'<button onclick="nAdd()">Guardar</button></div></div>';
+var so=[["0","Sin materia"]].concat(S.subs.map(function(s){return[String(s.id),s.name]})),h='<div class="card"><textarea id="nx" rows="1" maxlength="5000" placeholder="Escribe un apunte…" aria-label="Apunte" onfocus="this.rows=3;$(\'nrw\').style.display=\'flex\'" oninput="$(\'nab\').className=this.value.trim()?\'\':\'g\'"></textarea><div id="nrw" class="row" style="display:none;flex-wrap:nowrap;gap:8px;align-items:center;margin-top:8px">'+(S.subs.length?ddSel("nss",so,String(nf),{st:"flex:1;min-width:0",al:"Materia del apunte"}):'<span class="mu" style="flex:1">Sin materias para asociar.</span>')+'<button id="nab" class="g" onclick="nAdd()">Guardar</button></div></div>';
 if(S.notes.length)h+='<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center;margin:10px 0 6px"><div class="sbox"><input id="nq" type="search" value="'+esc(V.nq||"")+'" placeholder="Buscar apuntes" aria-label="Buscar apuntes" oninput="nSearch(this.value)"><span class="sx" role="button" tabindex="0" aria-label="Borrar búsqueda" onclick="nClr()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();nClr()}">×</span></div>'+(S.subs.length?ddSel("nfs",[["0","Todas"]].concat(S.subs.map(function(s){return[String(s.id),s.name]})),String(nf),{cb:nfSet,st:"flex:1;min-width:0",al:"Filtrar por materia"}):'')+'</div>';
 return h+'<div id="nl">'+nList()+'</div>'}
 function nfSet(v){V.nf=+v;render()}
@@ -1621,7 +1413,6 @@ function cvt(){return S.cv.reduce(function(x,y){return x+y},0)}
 function ctot(){var t=cvt();return t>99.99&&t<100.01?'<span class="pill ok">Suman 100%</span>':t>100?'<span class="pill no">Suman '+f(t)+'%. Te pasas '+f(t-100)+'%: baja otro '+CFG.u+'.</span>':'<span class="pill wa">Suman '+f(t)+'%. Faltan '+f(100-t)+'%.</span>'}
 function cwarn(){var t=cvt();return t>100.01?'<div class="msg no" style="margin:0 0 10px">Los '+CFG.us+' suman '+f(t)+'% (más de 100%). Corregir en Ajustes. <button class="g" onclick="go(\'aj\')">Ir a Ajustes</button></div>':''}
 function cEd(){return S.cortes.map(function(x,i){return '<div class="crow"><input value="'+esc(x)+'" onchange="cn('+i+',this.value)" aria-label="Nombre"><input class="p" inputmode="decimal" value="'+(S.cv[i]||'')+'" placeholder="0" onchange="cvv(this,'+i+')" aria-label="Porcentaje"><span>%</span><button class="g" onclick="dc('+i+')" aria-label="Borrar">✕</button></div>'}).join('')+'<div class="ctr"><div id="ctt">'+ctot()+'</div><button class="g" onclick="ac()">+ '+CFG.U+'</button></div>'}
-/* KX_V246: pantalla de un semestre (todo en un solo lugar) */
 function renSem(el){var n=el.value.trim();if(!n){err("Escribe el nombre del semestre");el.value=S.name;return}
 if(DB.sems.some(function(x){return x!==S&&x.name.toLowerCase()===n.toLowerCase()})){err("Ya existe un semestre con ese nombre");el.value=S.name;return}
 S.name=n;save();render()}
@@ -1637,7 +1428,7 @@ h+='<div class="sec"><b>Escala de notas</b><div class="g2" style="margin-top:2px
 if(!fz)h+='<div class="sec"><b>Créditos y meta</b><p class="mu">Opcional. Define el peso de cada materia en el semestre.</p><div class="g2"><div><label>Créditos mínimos</label><input inputmode="decimal" value="'+(S.min||"")+'" placeholder="Ej. 12" '+w+' onchange="setNum(\'min\',this)"></div><div><label>Meta del semestre ('+S.ps+' a '+MX()+')</label><input inputmode="decimal" value="'+(S.mt||"")+'" placeholder="'+f(MTA())+'" '+w+' onchange="setNum(\'mt\',this);render()"></div></div></div>';
 if(DB.sems.length>1)h+='<div class="sec"><b>Borrar semestre</b><p class="mu">Se borran sus materias y notas. No se puede deshacer.</p><div class="row"><button type="button" class="dg" onclick="askSem()">Borrar semestre</button></div></div>';
 return h}
-function vAj(){return '<h1>Ajustes</h1>'
+function vAj(){return '<h1 class="ajh">Ajustes</h1>'
 +'<h2>Semestres</h2>'
 +'<details class="card cp"'+AJD('m')+'><summary>Mis semestres</summary><p class="mu">Toca un semestre para desplegar su configuración. Mantén y arrastra para ordenar.</p>'+semList()+(V.sd&&V.sd===S.id?vSemX():"")+'<div class="row" style="margin-top:16px"><button onclick="modSem(0)">+ Nuevo semestre</button></div></details>'
 +'<h2>App</h2>'
@@ -1710,10 +1501,10 @@ document.addEventListener("keydown",function(e){if(!TG)return;if(e.key==="Escape
 function tutSeen(){try{return !!localStorage.getItem("kx_tut")}catch(e){return true}}
 function offerTut(){if(tutSeen())return;try{localStorage.setItem("kx_tut","1")}catch(e){}
 mod('<h2>Recorrido de la app</h2><p class="mu">Recorrido con datos de ejemplo. Se repite en Ajustes → Ayuda.</p><div class="row"><button class="g" onclick="cm()">Ahora no</button><button onclick="tourStart()">Ver recorrido</button></div>')}
-function obHTML(){return '<h1>Kardex</h1><p class="mu">Configuración inicial en cinco pasos.</p><div class="card"><h2>Paso 1: Tu nombre</h2><p class="mu">Obligatorio, mínimo 4 letras.</p><input id="obN" value="'+esc(OBN||kxUser())+'" oninput="OBN=this.value" placeholder="Ej. Alex" autocomplete="given-name" style="width:100%"></div><div class="card"><h2>Paso 2: Escala de notas</h2><p class="mu">Nota máxima (5, 10, 100…). Puedes cambiarla luego.</p><input id="ob3" inputmode="decimal" value="'+S.mx+'" onchange="obMx(this)" style="width:100%"></div><div class="card"><h2>Paso 3: '+CFG.Us+'</h2><p class="mu">Valor de cada '+CFG.u+' en la nota final. Los porcentajes suman 100.</p>'+cEd()+'</div>'
+function obHTML(){return '<div class="obx"><h1>Kardex</h1><p class="mu">Configuración inicial en cinco pasos.</p><div class="card"><h2>Paso 1: Tu nombre</h2><p class="mu">Obligatorio, mínimo 4 letras.</p><input id="obN" value="'+esc(OBN||kxUser())+'" oninput="OBN=this.value" placeholder="Ej. Alex" autocomplete="given-name" style="width:100%"></div><div class="card"><h2>Paso 2: Escala de notas</h2><p class="mu">Nota máxima (5, 10, 100…). Puedes cambiarla luego.</p><input id="ob3" inputmode="decimal" value="'+S.mx+'" onchange="obMx(this)" style="width:100%"></div><div class="card"><h2>Paso 3: '+CFG.Us+'</h2><p class="mu">Valor de cada '+CFG.u+' en la nota final. Los porcentajes suman 100.</p>'+cEd()+'</div>'
 +'<div class="card"><h2>Paso 4: Fechas del semestre</h2><p class="mu">Opcional. Las clases del horario y sus avisos solo funcionan entre estas fechas. Puedes cambiarlas luego con el engranaje de Horario.</p><div class="g2" style="gap:8px"><div><label>Inicio</label>'+(typeof dpField==="function"?dpField("f8",OBD0):"")+'</div><div><label>Fin</label>'+(typeof dpField==="function"?dpField("f9",OBD1):"")+'</div></div></div>'
 +'<div class="card"><h2>Paso 5: primera materia</h2><label>Nombre</label><input id="ob1" value="'+esc(OB1)+'" oninput="OB1=this.value" placeholder="Ej. Matemáticas" style="width:100%">'+('<label>Créditos</label><input id="ob2" inputmode="decimal" value="'+esc(OB2)+'" oninput="OB2=this.value" placeholder="Ej. 3" style="width:100%">')+'<p class="mu">Opcional; se puede agregar después.</p></div>'
-+'<div id="obe" class="msg no" style="display:none"></div><button class="big" onclick="obGo()">Empezar</button>'}
++'<div id="obe" class="msg no" style="display:none"></div><button class="big" onclick="obGo()">Empezar</button></div>'}
 function obC0(v){OBD0=v}
 function obC1(v){OBD1=v}
 function obMx(el){var n=num(el.value);if(isNaN(n)||n<1||n>1000){el.value=S.mx;return}n=Math.round(n*100)/100;S.mx=n;S.ps=Math.round(n*60)/100;save()}
@@ -1815,6 +1606,11 @@ var it={n:$("f3").value.trim()||"Nota "+(e.items.length+1),g:g};if(PA.length)it.
 function gDel(i,k){if(!gApply(i))return;var e=cur().evals[i];var rm=e.items.splice(k,1)[0];if(rm&&rm.t){var tq=cur().todos.find(function(y){return y.id===rm.t});if(tq)tq.x=false}gAvg(e);save();render();modGroup(i)}
 function gDone(i){if(gApply(i)){save();cm();render()}}
 function askDel(i){cm();ask((cur().evals[i]&&cur().evals[i].items)?"¿Borrar este grupo y todas sus notas?":"¿Borrar esta nota?","Borrar",function(){var s=cur(),e=s.evals[i];if(e&&e.items){s.todos.forEach(function(y){if(y.gid===e.id){delete y.gid;y.w=0;if(e.items.some(function(z){return z.t===y.id}))y.x=false}})}if(e&&e.t){var t=s.todos.find(function(x){return x.id===e.t});if(t)t.x=false}s.evals.splice(i,1);save();render()})}
+function cortLbl(i){return esc(S.cortes[i])+(S.cv[i]?' ('+S.cv[i]+'%)':'')}
+function cortBar(c){setTimeout(cortInit,0);return '<div style="margin:0 0 8px"><div class="tw twm qt"><div class="twb"></div><div class="twc" id="corw" tabindex="0" role="listbox" aria-label="Elegir corte">'+S.cortes.map(function(x,i){return '<div class="twi'+(i===c?' sel':'')+'" role="option" aria-selected="'+(i===c)+'" data-i="'+i+'">'+cortLbl(i)+'</div>'}).join('')+'</div></div></div>'}
+function cortInit(){var e=document.getElementById("corw");if(!e||e._ok)return;e._ok=1;e.scrollTop=Math.max(0,Math.min(S.cortes.length-1,S.cc|0))*30;
+ e.addEventListener("scroll",function(){clearTimeout(e._t);e._t=setTimeout(function(){var k=Math.max(0,Math.min(e.children.length-1,Math.round(e.scrollTop/30)));Array.prototype.forEach.call(e.children,function(x,j){x.classList.toggle("sel",j===k);x.setAttribute("aria-selected",j===k)});if(k!==S.cc)pc(k)},90)});
+ e.addEventListener("click",function(ev){var it=ev.target.closest(".twi");if(!it||it.classList.contains("sel"))return;e.scrollTo({top:(+it.getAttribute("data-i"))*30,behavior:PF.anim==="off"?"auto":"smooth"})})}
 function pc(i){if(i!==S.cc){if(window.morphPre)morphPre();if(window.fxSp&&fxSp())CHN=1}S.cc=i;save();render()}
 function penGrp(sid,lock){var s=PSubs().find(function(x){return x.id===sid});if(!s||lock)return '';var gs=s.evals.filter(function(e){return e.items}),ch=0;if(!gs.length)return '';
 gs.forEach(function(g){if(!g.id){g.id=Date.now()+(++SQ);ch=1}});if(ch)save();
@@ -3048,7 +2844,6 @@ x0=-TRL*DX,y0=-TRL*DY,x1=(S1+TRL)*DX,y1=(S1+TRL)*DY,sx0=-2*TRL*DX,sy0=-2*TRL*DY,
 cA=function(x,y){return"translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate(.62rad) translate(0px,-"+Bp+")"},
 cC=function(x,y){return"translate(0px,"+Bp+") rotate(-.62rad) translate("+(-x).toFixed(1)+"px,"+(-y).toFixed(1)+"px)"},
 fx={duration:DUR,easing:"cubic-bezier(.45,.05,.3,1)",fill:"both"},band,A;
-/* El contenido nuevo queda oculto hasta que el borde del barrido pasa por su centro (misma curva y duración que el barrido): así no se ve a través de los huecos del contenido viejo */
 items.forEach(function(it){if(!it.e.isConnected)return;var a0=Math.min(.97,it.u),b0=Math.min(1,a0+.08);it.a=it.e.animate([{opacity:0,offset:0},{opacity:0,offset:a0,easing:"linear"},{opacity:1,offset:b0}],fx)});
 sw=document.createElement("div");
 sw.style.cssText="position:fixed;left:0;top:0;width:"+VW+"px;height:"+bot+"px;overflow:hidden;pointer-events:none;z-index:35";
@@ -3291,27 +3086,31 @@ function pctLbl(v){var n=Math.round(+v||0);return n>0?n+"%":"Sin valor"}
 function pctMaxFor(s,c,ui,pid){return Math.max(0,Math.floor(100-ucw(s,c,ui)-resv(s,c,pid)+0.0001))}
 function pctField(id,val,al,mxFn,cbFn){DDO[id]={pw:1,mx:mxFn||pctMax,cb:cbFn||null};
  return '<div class="dd"><input type="hidden" id="'+id+'" value="'+esc(val||"")+'">'
- +'<button type="button" class="ddb" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(al||"Porcentaje")+'" onclick="ddOpen(this)" onkeydown="ddKey(event,this)"><span class="ddt">'+esc(pctLbl(val))+'</span></button></div>'}
+ +'<button type="button" class="ddb" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(al||"Porcentaje")+'" onclick="ddOpen(this)" onkeydown="ddKey(event,this)"><span class="ddt">'+esc(pctLbl(val))+'</span>'+DDI+'</button></div>'}
 function pwDraw(){var p=DDP,mx=p.d.mx(),h="",i;for(i=0;i<=mx;i++){h+='<div class="twi'+(i===p.pv?" sel":"")+'" role="option" data-i="'+i+'" aria-selected="'+(i===p.pv)+'">'+(i?i+"%":"Sin valor")+'</div>'}
- p.el.innerHTML='<div class="tw" style="height:120px;grid-template-columns:1fr;margin-top:0"><div class="twb" style="top:40px"></div><div class="twc" data-c="p" tabindex="0" role="listbox" aria-label="Porcentaje" style="height:120px;padding:40px 0">'+h+'</div></div>'
- +'<div class="dpf" style="justify-content:flex-end"><button type="button" data-t="ok">Listo</button></div>'}
-function pwInit(){var p=DDP,e=p.el.querySelector('.twc[data-c="p"]');p.pw_ready=0;e.scrollTop=p.pv*TIH;
+ p.el.innerHTML='<div class="tw twm"><div class="twb"></div><div class="twc" data-c="p" tabindex="0" role="listbox" aria-label="Porcentaje">'+h+'</div></div>'}
+function pwInit(){var p=DDP,e=p.el.querySelector('.twc[data-c="p"]');p.pw_ready=0;e.scrollTop=p.pv*30;
  e.addEventListener("scroll",function(){clearTimeout(e._t);e._t=setTimeout(function(){pwRead(e)},70)});
  setTimeout(function(){p.pw_ready=1},120)}
-function pwRead(e){var p=DDP;if(!p||!p.pw_ready)return;var max=e.children.length-1,i=Math.max(0,Math.min(max,Math.round(e.scrollTop/TIH)));
+function pwRead(e){var p=DDP;if(!p||!p.pw_ready)return;var max=e.children.length-1,i=Math.max(0,Math.min(max,Math.round(e.scrollTop/30)));
  Array.prototype.forEach.call(e.children,function(x,k){var on=k===i;x.classList.toggle("sel",on);x.setAttribute("aria-selected",on)});
  p.pv=i;p.inp.value=i>0?String(i):"";p.b.querySelector(".ddt").textContent=pctLbl(i);if(p.d&&p.d.cb)p.d.cb(p.inp.value)}
-function pwClick(t){var p=DDP;if(t.closest("[data-t=ok]")){var b=p.b;ddClose();b.focus();return}
- var it=t.closest(".twi");if(!it)return;it.parentNode.scrollTo({top:(+it.getAttribute("data-i"))*TIH,behavior:PF.anim==="off"?"auto":"smooth"})}
+function pwClick(t){var p=DDP;var it=t.closest(".twi");if(!it)return;if(it.classList.contains("sel")){var b=p.b;ddClose();b.focus();return}it.parentNode.scrollTo({top:(+it.getAttribute("data-i"))*30,behavior:PF.anim==="off"?"auto":"smooth"})}
+function lwInit(){var p=DDP,e=p.el.querySelector(".twc");e.scrollTop=p.pv*30;
+ e.addEventListener("scroll",function(){clearTimeout(e._t);e._t=setTimeout(function(){if(DDP!==p)return;var k=Math.max(0,Math.min(e.children.length-1,Math.round(e.scrollTop/30)));p.pv=k;Array.prototype.forEach.call(e.children,function(x,j){x.classList.toggle("sel",j===k);x.setAttribute("aria-selected",j===k)})},70)});
+ document.addEventListener("click",lwOut,true);e.focus({preventScroll:true})}
+function lwOut(ev){var p=DDP;if(p&&p.lw&&!p.el.contains(ev.target))lwCommit(false)}
+function lwCommit(fc){var p=DDP,q=p.d.o[p.pv],b=p.b,cb=p.d.cb;p.inp.value=String(q[0]);b.querySelector(".ddt").textContent=q[1];ddClose();if(fc)b.focus();if(cb)cb(String(q[0]))}
+function lwClick(t){var p=DDP,it=t.closest(".twi");if(!it)return;if(it.classList.contains("sel")){lwCommit(true);return}it.parentNode.scrollTo({top:(+it.getAttribute("data-i"))*30,behavior:PF.anim==="off"?"auto":"smooth"})}
 function ddKey(e,b){if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!(DDP&&DDP.b===b)){e.preventDefault();ddOpen(b)}}
 
-function ddClose(){if(!DDP)return;var p=DDP;DDP=null;p.el.remove();p.b.setAttribute("aria-expanded","false");
+function ddClose(){if(!DDP)return;var p=DDP;DDP=null;document.removeEventListener("click",lwOut,true);p.el.remove();p.b.style.display="";p.b.setAttribute("aria-expanded","false");
  document.removeEventListener("pointerdown",ddOut,true);document.removeEventListener("keydown",ddKd,true);document.removeEventListener("focusin",ddFi,true);
  window.removeEventListener("resize",ddPlace);window.removeEventListener("scroll",ddPlace,true)}
-function ddOut(e){var p=DDP;if(p&&!p.el.contains(e.target)&&!p.b.contains(e.target))ddClose()}
-function ddFi(e){var p=DDP;if(p&&!p.el.contains(e.target)&&!p.b.contains(e.target))ddClose()}
+function ddOut(e){var p=DDP;if(p&&!p.lw&&!p.el.contains(e.target)&&!p.b.contains(e.target))ddClose()}
+function ddFi(e){var p=DDP;if(p&&!p.lw&&!p.el.contains(e.target)&&!p.b.contains(e.target))ddClose()}
 
-function ddPlace(ev){var p=DDP;if(!p)return;if(ev&&ev.type==='scroll'&&p.el.contains(ev.target))return;var e=p.el,r=p.b.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,w=p.dp||p.tp||p.cl||p.pw?Math.min(p.pw?150:(p.tp?272:290),vw-16):r.width;
+function ddPlace(ev){var p=DDP;if(!p||p.pw||p.lw||p.inl)return;if(ev&&ev.type==='scroll'&&p.el.contains(ev.target))return;var e=p.el,r=p.b.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,w=p.dp||p.tp||p.cl||p.pw?p.pw?r.width:Math.min(p.tp?272:290,vw-16):r.width;
  e.style.width=w+"px";e.style.left=Math.max(8,Math.min(r.left,vw-w-8))+"px";e.style.maxHeight="none";
  var h=e.offsetHeight,below=vh-r.bottom-8,above=r.top-8,down=h<=below||below>=above,room=(down?below:above)-4;
  e.style.maxHeight=Math.max(120,room)+"px";h=e.offsetHeight;e.style.top=(down?r.bottom+4:Math.max(8,r.top-4-h))+"px"}
@@ -3323,15 +3122,16 @@ function ddOpen(b){if(DDP&&DDP.b===b){ddClose();return}ddClose();
   DDP.y=base.getFullYear();DDP.m=base.getMonth();DDP.f=dpS(v||n);el.className="ddp dpp";el.setAttribute("role","dialog");el.setAttribute("aria-label","Elegir fecha");dpDraw()}
  else if(d.cl){var o0=clH2(inp.value);DDP.ch=o0.h;DDP.cs=o0.s;DDP.cv=o0.v;el.className="ddp dpp clw";el.setAttribute("role","dialog");el.setAttribute("aria-label","Elegir color");clDraw()}
  else if(d.tp){var m0=hrP(inp.value);DDP.mn=isNaN(m0)?420:m0;el.className="ddp dpp tmw";el.setAttribute("role","dialog");el.setAttribute("aria-label","Elegir hora");tmDraw()}
-  else if(d.pw){DDP.pv=Math.max(0,Math.min(d.mx(),Math.round(+inp.value||0)));el.className="ddp dpp tmw";el.setAttribute("role","dialog");el.setAttribute("aria-label","Elegir porcentaje");pwDraw()}
- else{el.className="ddp";el.setAttribute("role","listbox");
-  el.innerHTML=d.o.map(function(p,i){var on=String(p[0])===inp.value;return '<div class="ddo'+(on?" on":"")+'" role="option" aria-selected="'+on+'" data-i="'+i+'"><span>'+esc(p[1])+'</span>'+(on?DCHK:"")+'</div>'}).join("");
-  DDP.i=Math.max(0,d.o.map(function(p){return String(p[0])}).indexOf(inp.value))}
+  else if(d.pw){DDP.pv=Math.max(0,Math.min(d.mx(),Math.round(+inp.value||0)));el.className="pwi";pwDraw()}
+ else{el.className="pwi";DDP.lw=1;var ix=Math.max(0,d.o.map(function(p){return String(p[0])}).indexOf(inp.value));DDP.i=ix;DDP.pv=ix;
+  el.innerHTML='<div class="tw twm'+(/^(pfs|nss|nfs)$/.test(inp.id)?" qt":"")+'"><div class="twb"></div><div class="twc" data-c="l" tabindex="0" role="listbox" aria-label="Opciones">'+d.o.map(function(p,i){return '<div class="twi'+(i===ix?" sel":"")+'" role="option" aria-selected="'+(i===ix)+'" data-i="'+i+'">'+esc(p[1])+'</div>'}).join("")+'</div></div>'}
  el.addEventListener("click",ddClick);
- document.body.appendChild(el);b.setAttribute("aria-expanded","true");ddPlace();
+ var inl=!!(d.dp||d.tp||d.cl)&&!w.closest(".cfw");if(inl){DDP.inl=1;el.classList.add("inl")}
+ (DDP.pw||DDP.lw||inl?w:document.body).appendChild(el);if(DDP.pw||DDP.lw||inl)b.style.display="none";b.setAttribute("aria-expanded","true");ddPlace();
+ if(DDP.inl)try{el.scrollIntoView({block:"nearest"})}catch(e){}
  document.addEventListener("pointerdown",ddOut,true);document.addEventListener("keydown",ddKd,true);document.addEventListener("focusin",ddFi,true);
  window.addEventListener("resize",ddPlace);window.addEventListener("scroll",ddPlace,true);
- if(d.dp){var f=el.querySelector('.dpd[data-d="'+DDP.f+'"]');if(f)f.focus()}else if(d.tp){tmInit();var f2=tmCol("h");if(f2)f2.focus({preventScroll:true})}else if(d.pw){pwInit();var f3=DDP.el.querySelector('.twc[data-c="p"]');if(f3)f3.focus({preventScroll:true})}else if(!d.cl)ddAct(DDP.i)}
+ if(d.dp){var f=el.querySelector('.dpd[data-d="'+DDP.f+'"]');if(f)f.focus()}else if(d.tp){tmInit();var f2=tmCol("h");if(f2)f2.focus({preventScroll:true})}else if(d.pw){pwInit();var f3=DDP.el.querySelector('.twc[data-c="p"]');if(f3)f3.focus({preventScroll:true})}else if(DDP.lw){lwInit()}else if(!d.cl)ddAct(DDP.i)}
 
 function ddAct(i){var p=DDP,os=p.el.querySelectorAll(".ddo");if(!os.length)return;p.i=(i+os.length)%os.length;
  Array.prototype.forEach.call(os,function(o,k){o.classList.toggle("act",k===p.i)});os[p.i].scrollIntoView({block:"nearest"})}
@@ -3342,6 +3142,7 @@ function ddSet(v,txt){var p=DDP,b=p.b,inp=p.inp,cb=p.d.cb,sp=b.querySelector(".d
 
 function ddClick(e){var p=DDP;if(!p)return;
  if(p.pw){pwClick(e.target);return}
+ if(p.lw){lwClick(e.target);return}
   if(p.tp){tmClick(e.target);return}
  if(p.cl){if(e.target.closest("[data-t=ok]"))clCommit();return}
  var o=e.target.closest(".ddo");
@@ -3365,7 +3166,7 @@ function dpDraw(){var wdR=DDP&&DDP.d?DDP.d.wd:null;var p=DDP,y=p.y,m=p.m,sel=p.i
 
 function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
  if(k==="Escape"){e.preventDefault();e.stopPropagation();var b=p.b;ddClose();b.focus();return}
- if(p.tp||p.cl)return;
+ if(p.tp||p.cl||p.pw||p.lw)return;
  if(k==="Tab"){ddClose();return}
  if(!p.dp){
   if(k==="ArrowDown"){e.preventDefault();ddAct(p.i+1)}else if(k==="ArrowUp"){e.preventDefault();ddAct(p.i-1)}
@@ -3423,24 +3224,14 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
 </script>
 <!-- ya incluido: <script src="native.js"> -->
 <script>
-/* native.js - capa nativa de Kardex (Capacitor). Se carga DESPUÉS de la app.
-   En navegador normal no hace nada; solo actúa dentro de la app instalada.
-   KX_V238: copia automática semanal en Documentos; Avisos sin títulos repetidos.
-   KX_V216: avisos rediseñados (estilos rápidos + una fila por aviso, siempre visibles) y nuevo aviso «Antes de cerrar» para pendientes con hora de cierre. */
 (function () {
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
 
   function pl(n) { return (window.Capacitor.Plugins || {})[n]; }
 
-  /* KX_V209: logo (birrete) en las notificaciones. Los PNG viven en android/app/src/main/res/
-     (drawable-DPI/ic_stat_notify.png = ícono blanco de la barra de estado; drawable-nodpi/ic_notify_large.png = logo grande). */
   function brand(n) { n.smallIcon = "ic_stat_notify"; n.largeIcon = "ic_notify_large"; n.iconColor = "#4AA8FF"; return n; }
 
-  /* da = días antes del pendiente (0 = sin aviso previo), ha = hora de ese aviso;
-     hd = hora del aviso el mismo día (-1 = sin aviso ese día);
-     mp = minutos antes de la hora de apertura del pendiente (0 = sin aviso; solo si el pendiente tiene hora de apertura);
-     mc = minutos antes de la hora de cierre del pendiente (0 = sin aviso; solo si el pendiente tiene hora de cierre) */
   var KEY = "kx_native", MC = [0, 15, 30, 60, 120, 180], NP = { pen: true, cla: true, fest: false, min: 15, da: 1, ha: 18, hd: 7, mp: 15, mc: 30 };
   function inR(v, a, b) { return typeof v === "number" && v >= a && v <= b && v === Math.floor(v); }
   try {
@@ -3461,11 +3252,10 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
   function h12(h) { return (h % 12 || 12) + ":00 " + (h < 12 ? "am" : "pm"); }
   function fmin(m) { return m < 60 ? m + " min" : m === 60 ? "1 hora" : (m / 60) + " horas"; }
 
-  var MAXN = 60; /* iOS permite 64 pendientes; Android muchos más */
-  /* KX_V240/V241: fecha local AAAA-MM-DD, rango del semestre (hrOn viene de la app) y festivos de Colombia */
+  var MAXN = 60;
   function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
-  function lun(d) { return addD(d, (8 - d.getDay()) % 7); } /* pasa al lunes siguiente (Ley Emiliani); si ya es lunes, se queda */
+  function lun(d) { return addD(d, (8 - d.getDay()) % 7); }
   function pascua(y) {
     var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
       g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
@@ -3484,22 +3274,19 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     return (FST[y] = s);
   }
   function esFest(d) { return festivos(d.getFullYear())[ymd(d)] === 1; }
-  /* ¿hay aviso de clase ese día? dentro del semestre y (no es festivo, o el interruptor de festivos está encendido) */
   function enSem(d) { return (typeof hrOn !== "function" || hrOn(ymd(d))) && (NP.fest || !esFest(d)); }
-  function wd(d) { return d === 6 ? 1 : d + 2; } /* app: 0=Lun..6=Dom -> Capacitor: 1=Dom..7=Sáb */
+  function wd(d) { return d === 6 ? 1 : d + 2; }
 
   function build() {
     var out = [], now = Date.now(), ev = [];
 
-    /* Avisos de clase como fechas concretas para las próximas 4 semanas (ya no como repetición semanal).
-       Así el aviso de hoy, si ya pasó su hora, lo cubre el aviso inmediato y no se duplica. */
     if (NP.cla) {
       var hoyI = new Date(), nC = 0;
       hoyI.setHours(0, 0, 0, 0);
       for (var k = 0; k < 28 && nC < 40; k++) {
         var dayD = new Date(hoyI.getFullYear(), hoyI.getMonth(), hoyI.getDate() + k);
         var dIdx = (dayD.getDay() + 6) % 7;
-        if (!enSem(dayD)) continue; /* KX_V240: fuera del semestre no hay clases ni avisos */
+        if (!enSem(dayD)) continue;
         (S.hor || []).forEach(function (b) {
           if (b.d !== dIdx || nC >= 40) return;
           var rem = new Date(dayD.getFullYear(), dayD.getMonth(), dayD.getDate(), 0, b.a - NP.min).getTime();
@@ -3517,9 +3304,6 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
       }
     }
 
-    /* KX_V231: si la clase es hoy, todavía no empieza y ya pasó su hora de aviso, avisa de inmediato.
-       El aviso semanal de la clase no vuelve a sonar hasta la próxima semana. Se recuerda la hora
-       en localStorage para no repetirlo en cada reprogramación. */
     if (NP.cla) {
       var tdy = (new Date().getDay() + 6) % 7, ini = new Date();
       ini.setHours(0, 0, 0, 0);
@@ -3557,7 +3341,6 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
               var ap = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, t.ha - NP.mp).getTime();
               if (ap > now + 10000) ev.push({ at: ap, title: "Abre en " + NP.mp + " min: " + t.n, body: sb.name + " · abre a las " + hrT(t.ha) });
             }
-            /* aviso X minutos antes de que cierre; si el pendiente tiene apertura y ese momento cae antes de que abra, se omite (ya avisa «Antes de abrir») */
             if (NP.mc > 0 && typeof t.hb === "number" && t.hb > 0 && (typeof t.ha !== "number" || t.hb - NP.mc >= t.ha)) {
               var cr = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, t.hb - NP.mc).getTime();
               if (cr > now + 10000) ev.push({ at: cr, title: "Cierra en " + fmin(NP.mc) + ": " + t.n, body: sb.name + " · cierra a las " + hrT(t.hb) });
@@ -3733,7 +3516,6 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
       (dev ? kxRpLine() : "") +
       '<button id="pbtn" class="g" style="width:100%;margin-top:14px" onclick="NATIVE.test()">Probar aviso</button></details>';
   }
-  /* Diagnóstico oculto: mantener presionado «Avisos» 3 s en este teléfono */
   document.addEventListener("pointerdown", function (e) {
     var s = e.target.closest && e.target.closest("#pbtn");
     if (!s) return;
@@ -3745,7 +3527,6 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     document.addEventListener("pointerup", stop, true);
     document.addEventListener("pointercancel", stop, true);
   }, true);
-  /* Evita que la pulsación larga también ejecute «Probar aviso» */
   document.addEventListener("click", function (e) {
     if (Date.now() - (window.__dLP || 0) < 1500 && e.target.closest && e.target.closest("#pbtn")) { e.stopPropagation(); e.preventDefault(); }
   }, true);
@@ -3871,7 +3652,6 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     AP.addListener("appStateChange", function (s) { if (s && s.isActive) { reprog(false); bars(); } });
   }
 
-  /* KX_V238: copia automática semanal en Documentos. Se revisa al abrir o volver a la app. */
   var autoBusy = false;
   async function autoBk() {
     var FS = pl("Filesystem");
@@ -3909,7 +3689,7 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
         var i = 0, first = true;
         while (i < j.length) {
           var e2 = Math.min(j.length, i + CH), cc = j.charCodeAt(e2 - 1);
-          if (e2 < j.length && cc >= 0xD800 && cc <= 0xDBFF) e2++; /* no partir un par de sustitución */
+          if (e2 < j.length && cc >= 0xD800 && cc <= 0xDBFF) e2++;
           var part = j.slice(i, e2);
           if (first) { w = await FS.writeFile({ path: fn, data: part, directory: "CACHE", encoding: "utf8" }); first = false; }
           else await FS.appendFile({ path: fn, data: part, directory: "CACHE", encoding: "utf8" });
@@ -4049,7 +3829,7 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
 
   function otaDb(mode, fn) {
     return new Promise(function (ok, no) {
-      var q = indexedDB.open("kx_ota", 1);
+      var q = indexedDB.open("mn_ota", 1);
       q.onupgradeneeded = function () { q.result.createObjectStore("k"); };
       q.onerror = function () { no(q.error); };
       q.onsuccess = function () {
@@ -4080,7 +3860,7 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     return h;
   }
   function otaCard() {
-    var o = window.KX_OTA, pre = false, dev = false;
+    var o = window.MN_OTA, pre = false, dev = false;
     try { pre = !!localStorage.getItem("kx_preota_data"); dev = localStorage.getItem("kx_dev") === "1"; } catch (e) {}
     var st = o
       ? 'Instalada: <b>' + esc(o.name) + '</b> · ' + new Date(o.at).toLocaleString("es", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })
@@ -4107,9 +3887,9 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
         var dk = (typeof CFG === "object" && CFG && CFG.key) || "kx_v3", cur = localStorage.getItem(dk);
         if (cur) { localStorage.setItem("kx_preota_key", dk); localStorage.setItem("kx_preota_data", cur); }
       } catch (e) {}
-      await otaDb("readwrite", function (s) { s.put({ html: xform(h), name: name, size: size, at: Date.now(), base: window.KX_BUILD }, "html"); });
-      try { localStorage.setItem("kx_ota_on", "1"); } catch (e) {}
-      try { localStorage.setItem("kx_try", "0"); } catch (e) {}
+      await otaDb("readwrite", function (s) { s.put({ html: xform(h), name: name, size: size, at: Date.now(), base: window.MN_BUILD }, "html"); });
+      try { localStorage.setItem("mn_ota_on", "1"); } catch (e) {}
+      try { localStorage.setItem("mn_try", "0"); } catch (e) {}
       location.reload();
     } catch (e) {
       otaMsg(typeof e === "string" ? e : "No se pudo instalar la actualización.", false);
@@ -4129,7 +3909,7 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     if (!SF || !SF.getShared) { window.KX_SHDBG = "este APK no trae la función de recibir archivos"; return true; }
     try {
       var r = await SF.getShared();
-      if (!(r && r.html) && shGot) return true; /* no pisar el diagnóstico de un archivo ya recibido */
+      if (!(r && r.html) && shGot) return true;
       window.KX_SHDBG = (r && r.html ? "archivo recibido · " : "ningún archivo pendiente · ") + ((r && r.dbg) || "Android no entregó datos");
       if (r && r.html) {
         shGot = true;
@@ -4168,8 +3948,8 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     if (!confirm("¿Volver a la versión de fábrica? Los datos se conservan.")) return;
     try {
       await otaDb("readwrite", function (s) { s.delete("html"); });
-      try { localStorage.removeItem("kx_ota_on"); } catch (e) {}
-      try { localStorage.removeItem("kx_try"); } catch (e) {}
+      try { localStorage.removeItem("mn_ota_on"); } catch (e) {}
+      try { localStorage.removeItem("mn_try"); } catch (e) {}
       location.reload();
     } catch (e) { otaMsg("No se pudo volver a la versión de fábrica.", false); }
   };
@@ -4182,26 +3962,26 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
   };
 
   try {
-    if (localStorage.getItem("kx_ota_fail") === "1") {
-      localStorage.removeItem("kx_ota_fail");
+    if (localStorage.getItem("mn_ota_fail") === "1") {
+      localStorage.removeItem("mn_ota_fail");
       setTimeout(function () { alert("La actualización no abrió; se restauró la versión de fábrica. Datos intactos."); }, 1200);
     }
   } catch (e) {}
   setTimeout(function () {
     var ok = false;
     try { ok = typeof render === "function" && typeof DB === "object" && !!DB && document.getElementById("app").children.length > 0; } catch (e) {}
-    if (ok) { try { localStorage.setItem("kx_try", "0"); } catch (e) {} return; }
-    if (window.KX_OTA) {
-      try { localStorage.removeItem("kx_ota_on"); } catch (e) {}
+    if (ok) { try { localStorage.setItem("mn_try", "0"); } catch (e) {} return; }
+    if (window.MN_OTA) {
+      try { localStorage.removeItem("mn_ota_on"); } catch (e) {}
       otaDb("readwrite", function (s) { s.delete("html"); }).then(function () {
-        try { localStorage.removeItem("kx_try"); localStorage.setItem("kx_ota_fail", "1"); } catch (e) {}
+        try { localStorage.removeItem("mn_try"); localStorage.setItem("mn_ota_fail", "1"); } catch (e) {}
         location.reload();
       }).catch(function () {});
     }
   }, 3500);
 
 
-  var TM = window.KX_T || {};
+  var TM = window.MN_T || {};
   function timing() {
     var p = [];
     if (TM.ini != null) p.push("cargador " + TM.ini);
@@ -4210,13 +3990,13 @@ function ddKd(e){var p=DDP;if(!p)return;var k=e.key;
     if (TM.paint != null) p.push("primer dibujo " + TM.paint);
     return p.length ? p.join(" · ") + " ms" : "sin datos";
   }
-  function mark(k) { TM[k] = Math.round(performance.now()); window.KX_T = TM; }
+  function mark(k) { TM[k] = Math.round(performance.now()); window.MN_T = TM; }
   if (document.readyState === "complete") mark("ready"); else window.addEventListener("load", function () { mark("ready"); });
   try { requestAnimationFrame(function () { requestAnimationFrame(function () { mark("paint"); }); }); } catch (e) {}
   function bars() {
     var m = document.querySelector('meta[name="theme-color"]'), c = m && m.getAttribute("content");
     if (!c || !/^#[0-9a-f]{6}$/i.test(c)) return;
-    try { localStorage.setItem("kx_bg", c); } catch (e) {}
+    try { localStorage.setItem("mn_bg", c); } catch (e) {}
     var BG = pl("SaveFile");
     try { if (BG && BG.setBg) BG.setBg({ color: c }).catch(function () {}); } catch (e) {}
     var SB = pl("StatusBar");
@@ -4275,7 +4055,6 @@ kxAddReport();kxAddChannel();
 })();
 </script>
 <script>
-/* Actualización desde GitHub */
 (function(){
 var VER=(function(){var n=document.childNodes;for(var i=0;i<n.length;i++){if(n[i].nodeType===8){var m=/KARDEX_VERSION:\s*([\d.]+)/.exec(n[i].nodeValue);if(m)return m[1]}}var q="";try{q=localStorage.getItem("kx_ver")||""}catch(e){}return q||"0"})();
 var BASE="https://raw.githubusercontent.com/kitler-hayhitla/kardex/main/";
@@ -4283,7 +4062,7 @@ function cmp(a,b){a=String(a).split(".");b=String(b).split(".");for(var i=0;i<Ma
 function get(u){return fetch(BASE+u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r})}
 function info(){return get("kardex.html").then(function(r){
   var rd=r.body&&r.body.getReader?r.body.getReader():null,dec=new TextDecoder(),txt="";
-  function parse(){var v=/KARDEX_VERSION:\s*([\d.]+)/.exec(txt);if(!v)return null;var n=/KARDEX_NOTAS:\s*([^>]*?)\s*-->/.exec(txt);return {version:v[1],notas:n?"• "+n[1].split(/\s*\|\s*/).join("\n• "):""}}
+  function parse(){var v=/KARDEX_VERSION:\s*([\d.]+)/.exec(txt);if(!v)return null;var n=/KARDEX_NOTAS:\s*([^>]*?)\s*-->/.exec(txt);return {version:v[1],notas:n?"• "+n[1].split(/\s*\|\s*/)[0]:""}}
   if(!rd)return r.text().then(function(t){txt=t;return parse()});
   function step(){return rd.read().then(function(c){if(!c.done)txt+=dec.decode(c.value,{stream:true});var p=parse();if(p&&/KARDEX_NOTAS|<html/.test(txt)){try{rd.cancel()}catch(e){}return p}if(c.done||txt.length>20000){try{rd.cancel()}catch(e){}return p}return step()})}
   return step();
@@ -4369,5 +4148,8 @@ if(typeof oM==="function")window.vMat=function(){return oM()+NOTE};
 })();
 </script>
 <script>try{if(typeof S!=="undefined"&&S&&!S.ob&&typeof render==="function")render()}catch(e){}</script>
+<script>(function(){function m(){if(window.TG)return;try{[[CFG.key,"notas_v3"],["kx_user","mn_user"],["kx_prefs","notas_prefs"]].forEach(function(p){var v=localStorage.getItem(p[0]);if(v!==null){localStorage.setItem(p[1],v);if(p[1]==="notas_v3")localStorage.setItem("kx_mirror",v)}})}catch(e){}}
+var b=save;save=function(){b();m()};m();window.addEventListener("pagehide",m);document.addEventListener("visibilitychange",m);
+try{if(document.getElementById("app").children.length)localStorage.setItem("mn_try","0")}catch(e){}})();</script>
 </body>
 </html>
