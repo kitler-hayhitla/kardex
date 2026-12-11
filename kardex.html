@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- KARDEX_VERSION: 2026.12.10.27 -->
-<!-- KARDEX_NOTAS: Configuración inicial: el paso del nombre resalta, los demás pasos son más discretos y los opcionales aún más. | Actualizar app: el aviso de versión nueva muestra solo lo último que cambió, no todo el historial. | Ajustes: títulos de sección discretos, filas con borde tenue y más juntas, y Ayuda más apagada. | Inicio: con el semestre al 100 % la tarjeta principal omite lo repetido (avance y nota final); selector de semestre y botones Agregar más discretos. | Apuntes: la caja de escribir es una línea que se expande al tocarla, Guardar solo se resalta con texto, selectores discretos y la vista previa termina en puntos suspensivos. | Pendientes: «Hechos» se pliegan con su conteo, lo hecho se atenúa, el filtro es más discreto y el botón flotante ya no tapa el último ítem. | Los selectores de fecha, hora y color también se despliegan dentro de su marco, como las ruedas. | Las ruedas de semestre y corte son más discretas para que la mirada vaya primero a la tarjeta de promedio. | El selector de semestre cambia en tiempo real al deslizar la rueda. | Ajustes › Apariencia: Tema, Color y Tipografía quedan siempre abiertos como ruedas compactas. | Los cortes dentro de una materia siempre se muestran como rueda abierta y el corte cambia en tiempo real al deslizar. | Los selectores de lista (materia, etc.) se despliegan dentro de su propio marco como rueda; toca la opción resaltada o fuera para confirmar. | El selector de semestre se despliega dentro de su propio marco como una rueda (igual que Apariencia); toca el semestre resaltado o fuera para confirmar. | El selector de porcentaje se despliega dentro del propio marco del botón (como Tema y Color en Apariencia); se cierra tocando el valor elegido o fuera. | El selector de porcentaje se abre con el mismo ancho del botón, como los de Apariencia. | El selector «Valor dentro del corte (%)» ahora luce como los de Ajustes, con su flecha. | «Evolución de todas las materias» ya no separa por estado: una sola cuadrícula ordenada por la atención que necesita cada materia (Difíciles, En curso, Sin notas, Aseguradas, Perdidas), con el color de cada gráfica según su estado. | Ajustes › Apariencia: Tema, Color y Tipografía son botones que se despliegan al tocarlos; el color propio está dentro de Color. | Corregido: la app ya no vuelve a una versión anterior ni pide la configuración inicial después de actualizar. | «Evolución de todas las materias» ahora se abre solo al tocarla. -->
+<!-- KARDEX_VERSION: 2026.12.10.32 -->
+<!-- KARDEX_NOTAS: Recorrido actualizado a los cambios recientes (ruedas, cortes en vivo, pendientes plegados), con los mismos pasos. | Las actualizaciones ya no son obligatorias: la app no se bloquea al abrir; se actualiza desde Ajustes › Actualizar app. | Materias: el aviso de redondeo ya no queda tapado por el botón y la tarjeta de créditos omite las insignias cuando todo está en un solo estado. | Materias: las aprobadas vuelven a mostrar su insignia (siguen compactas, sin barra). | Materias: tarjetas con borde tenue (fuerte solo en las que necesitan atención), las aprobadas se compactan sin insignia ni barra, flecha a la derecha y espacio para el botón flotante. | Configuración inicial: el paso del nombre resalta, los demás pasos son más discretos y los opcionales aún más. | Actualizar app: el aviso de versión nueva muestra solo lo último que cambió, no todo el historial. | Ajustes: títulos de sección discretos, filas con borde tenue y más juntas, y Ayuda más apagada. | Inicio: con el semestre al 100 % la tarjeta principal omite lo repetido (avance y nota final); selector de semestre y botones Agregar más discretos. | Apuntes: la caja de escribir es una línea que se expande al tocarla, Guardar solo se resalta con texto, selectores discretos y la vista previa termina en puntos suspensivos. | Pendientes: «Hechos» se pliegan con su conteo, lo hecho se atenúa, el filtro es más discreto y el botón flotante ya no tapa el último ítem. | Los selectores de fecha, hora y color también se despliegan dentro de su marco, como las ruedas. | Las ruedas de semestre y corte son más discretas para que la mirada vaya primero a la tarjeta de promedio. | El selector de semestre cambia en tiempo real al deslizar la rueda. | Ajustes › Apariencia: Tema, Color y Tipografía quedan siempre abiertos como ruedas compactas. | Los cortes dentro de una materia siempre se muestran como rueda abierta y el corte cambia en tiempo real al deslizar. | Los selectores de lista (materia, etc.) se despliegan dentro de su propio marco como rueda; toca la opción resaltada o fuera para confirmar. | El selector de semestre se despliega dentro de su propio marco como una rueda (igual que Apariencia); toca el semestre resaltado o fuera para confirmar. | El selector de porcentaje se despliega dentro del propio marco del botón (como Tema y Color en Apariencia); se cierra tocando el valor elegido o fuera. | El selector de porcentaje se abre con el mismo ancho del botón, como los de Apariencia. | El selector «Valor dentro del corte (%)» ahora luce como los de Ajustes, con su flecha. | «Evolución de todas las materias» ya no separa por estado: una sola cuadrícula ordenada por la atención que necesita cada materia (Difíciles, En curso, Sin notas, Aseguradas, Perdidas), con el color de cada gráfica según su estado. | Ajustes › Apariencia: Tema, Color y Tipografía son botones que se despliegan al tocarlos; el color propio está dentro de Color. | Corregido: la app ya no vuelve a una versión anterior ni pide la configuración inicial después de actualizar. | «Evolución de todas las materias» ahora se abre solo al tocarla. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -383,6 +383,7 @@ input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search
 .obx>.card:nth-of-type(1){border-color:var(--ink)}
 .obx>.card h2{font-size:1.05rem;margin-bottom:2px}
 .obx>.card:nth-of-type(n+4) h2{color:var(--mu)}
+.sc{border-color:var(--bd);box-shadow:none}.sc.at{border-color:var(--ink)}
 .twsw{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px}
 
 .dpw,.dpg{display:grid;grid-template-columns:repeat(7,1fr)}
@@ -1312,7 +1313,7 @@ function crBar(cb,tot,mn){var K=[["ok","Aseguradas"],["in","En curso"],["wa","Di
 if(!(tot>0))return'<div class="mu" style="margin-top:6px">Agrega créditos a tus materias para ver este resumen.</div>';
 var seg='',lg='';K.forEach(function(k){var v=cb[k[0]];if(v>0){seg+='<i class="'+k[0]+'" style="--n:'+v+'"></i>';lg+='<span class="pill '+k[0]+'">'+k[1]+' · <b>'+v+'</b></span>'}});
 var mk=mn>0?'<span class="crm" style="left:'+Math.min(100,mn/tot*100)+'%"></span>':'';
-return'<div class="crb">'+seg+mk+'</div><div class="crl">'+lg+'</div>'}
+var nz=K.filter(function(k){return cb[k[0]]>0}).length;return'<div class="crb">'+seg+mk+'</div>'+(nz>1?'<div class="crl">'+lg+'</div>':'')}
 function vMat(){if(S.fin)return vFin();var n=S.subs.length,tot=0,sec=0,lost=0,play=0,m="",nx=null,cb={ok:0,"in":0,wa:0,mu:0,no:0};
 S.subs.forEach(function(s){var c=(s.credits||0),r=st(s);tot+=c;cb[stat(s)[0]]+=c;if(r==="ok")sec+=c;else if(r==="no")lost+=c;else play+=c;
 s.todos.forEach(function(t){if(!t.x&&t.d&&(!nx||t.d<nx.d))nx={d:t.d,n:t.n,s:s.name}})});
@@ -1323,8 +1324,9 @@ var h='<h1>Mis materias</h1>'+semBar()+cwarn();
 if(!n)return h+'<div class="card empty"><b>Sin materias</b><p class="mu">Usa «Nueva materia» para empezar.</p></div>'+FAB;
 h+='<div class="card"><div class="row sp" style="margin-bottom:2px"><span class="mu" style="font-size:.78rem">Créditos</span><span class="mu" style="font-size:.78rem"><b>'+tot+'</b> en total</span></div>'+crBar(cb,tot,S.min)+m+'</div>';
 h+=S.subs.slice().sort(function(x,y){var nx=nextT(x),ny=nextT(y);return urg(x)-urg(y)||(nx?dleft(nx.d):9999)-(ny?dleft(ny.d):9999)}).map(function(s){var p=stat(s),u=U(s),av=u>0?P(s)/(u/100):null,nt=nextT(s);
-return '<div class="sc" role="button" tabindex="0" onclick="go(\'mat\','+s.id+')"><div class="row sp"><span class="nm">'+esc(s.name)+'</span><span class="pill '+p[0]+'">'+p[1]+'</span></div>'
-+'<div class="row sp mu" style="margin-top:2px;flex-wrap:nowrap;gap:8px"><span>'+(av===null?'Sin notas':'Promedio <b>'+f(av)+'</b>')+(s.credits?' · '+s.credits+' créditos':'')+'</span>'+(s.evals.length&&U(s)<99.9999?'<span style="white-space:nowrap">Máx. <b>'+f(MAXP(s))+'</b></span>':'')+'</div><div class="pr"><div class="pbar st-'+p[0]+'"><i style="width:'+Math.min(100,u)+'%"></i></div></div><div class="mu">'+[brief(nd(s)),nt?'Pend.: '+esc(nt.n)+', '+dtxt(nt.d):''].filter(Boolean).join('</div><div class="mu">')+' ›</div></div>'}).join('');
+var ok=p[0]==="ok",ls=ok?(nt?['Pend.: '+esc(nt.n)+', '+dtxt(nt.d)]:[]):[brief(nd(s)),nt?'Pend.: '+esc(nt.n)+', '+dtxt(nt.d):''].filter(Boolean);
+return '<div class="sc'+(p[0]==="wa"||p[0]==="no"?' at':'')+'" role="button" tabindex="0" onclick="go(\'mat\','+s.id+')"><div class="row sp" style="flex-wrap:nowrap"><span class="nm">'+esc(s.name)+'</span><span style="display:flex;gap:8px;align-items:center;flex:none">'+'<span class="pill '+p[0]+'">'+p[1]+'</span>'+'<span class="mu" aria-hidden="true">›</span></span></div>'
++'<div class="row sp mu" style="margin-top:2px;flex-wrap:nowrap;gap:8px"><span>'+(av===null?'Sin notas':'Promedio <b>'+f(av)+'</b>')+(s.credits?' · '+s.credits+' créditos':'')+'</span>'+(s.evals.length&&U(s)<99.9999?'<span style="white-space:nowrap">Máx. <b>'+f(MAXP(s))+'</b></span>':'')+'</div>'+(ok?'':'<div class="pr"><div class="pbar st-'+p[0]+'"><i style="width:'+Math.min(100,u)+'%"></i></div></div>')+(ls.length?'<div class="mu">'+ls.join('</div><div class="mu">')+'</div>':'')+'</div>'}).join('');
 return h+FAB}
 function vSub(){var s=cur();if(!s){V.s=null;return vMat()}
 var used=U(s),avg=used>0?P(s)/(used/100):null,a=adv(s),c=S.cc,es=[],u=0,q=0,cv=S.cv[c]||0,tb=V.st||"n",np=s.todos.filter(function(t){return !t.x}).length;
@@ -1454,22 +1456,22 @@ function tgQ(s){return function(){return document.querySelector(s)}}
 function tgUp(s,u){return function(){var e=document.querySelector(s);return e&&(u?e.closest(u):e.parentNode)}}
 function tgSum(t){return function(){return[].filter.call(document.querySelectorAll("#app summary"),function(s){return s.textContent.trim().indexOf(t)===0}).map(function(s){return s.parentNode})[0]}}
 var TGS=[
-["ini",tgBox('#app [aria-label="Cambiar de semestre"]',tgQ("#app .card.hero")),"Inicio","Arriba cambias de semestre. Debajo ves tu promedio frente a la meta."],
-["mat",tgQ("#app .sc"),"Materias","Cada tarjeta muestra estado, promedio y próximo pendiente. En el semestre, cada materia pesa según sus créditos."],
+["ini",tgBox('#app [aria-label="Cambiar de semestre"]',tgQ("#app .card.hero")),"Inicio","Arriba cambias de semestre: toca el selector y desliza la rueda. Debajo ves tu promedio frente a la meta."],
+["mat",tgQ("#app .sc"),"Materias","Cada tarjeta muestra estado, promedio y próximo pendiente. Las que necesitan atención van primero y con borde marcado. En el semestre, cada materia pesa según sus créditos."],
 ["sub",tgQ("#app > .card"),"Dentro de una materia","Promedio, meta y la nota que necesitas en lo que falta."],
-["sub",tgBox("#app .chs",tgUp("#app .ev",".card")),"Cortes y notas","Elige un corte para ver sus notas. Toca una nota para corregirla o eliminarla."],
+["sub",tgBox("#corw",tgUp("#app .ev",".card")),"Cortes y notas","Desliza la rueda para cambiar de corte: sus notas se actualizan al instante. Toca una nota para corregirla o eliminarla."],
 ["sub",tgQ("#app .fab"),"Agregar","Desde aquí registras una nota, un grupo de notas o un pendiente."],
 ["sub",tgUp('#app [aria-label="Compartir"]'),"Compartir y editar","Comparte la materia como imagen o cambia sus datos."],
 ["hor",tgQ("#app .card"),"Horario","Tus clases de la semana. Toca una para abrir su materia; mantenla presionada para editarla."],
 ["hor",tgQ("#app .hwp,#app .hwk,#app .hwf>div"),"Pendientes en el horario","Un pendiente con fecha y horas aparece en el horario de esa semana, con un chinche: como bloque si es corto, como etiqueta bajo el día si dura 8 h o más, o como marca en su hora de cierre si no tiene apertura. Tócalo para abrirlo."],
-["pen",tgQ("#app .card"),"Pendientes","Márcalos al terminarlos. Toca uno para editarlo o borrarlo. Si tiene valor, la nota se registra desde aquí."],
-["apu",tgUp("#app .seg","div"),"Apuntes","Notas rápidas, sueltas o ligadas a una materia y a un pendiente."],
+["pen",tgQ("#app .card"),"Pendientes","Márcalos al terminarlos; los hechos quedan plegados al final. Toca uno para editarlo o borrarlo. Si tiene valor, la nota se registra desde aquí."],
+["apu",tgUp("#app .seg","div"),"Apuntes","Notas rápidas, sueltas o ligadas a una materia y a un pendiente. Toca la caja para escribir."],
 ["aj",tgSum("Mis semestres"),"Semestres","En Ajustes creas, editas o borras semestres. Para cambiar el orden, mantén presionado uno y arrástralo."],
-["aj",tgAj,"Ajustes","En Apariencia cambias el estilo y el texto. Tus datos están solo en este teléfono: guarda un Respaldo con regularidad."],
+["aj",tgAj,"Ajustes","En Apariencia cambias el estilo y el texto con ruedas. Tus datos están solo en este teléfono: guarda un Respaldo con regularidad."],
 ["ini",tgQ("#nav"),"Listo","Con esta barra te mueves por la app. Puedes repetir el recorrido en Ajustes."]];
 function tgBox(a,b){return function(){var x=document.querySelector(a),y=b();if(!x||!y)return x||y;return{id:"",classList:{contains:function(){return false}},getBoundingClientRect:function(){var p=x.getBoundingClientRect(),q=y.getBoundingClientRect(),l=Math.min(p.left,q.left),t=Math.min(p.top,q.top);return{left:l,top:t,right:Math.max(p.right,q.right),bottom:Math.max(p.bottom,q.bottom)}}}}}
 function tgAj(){var a=tgSum("Apariencia")(),b=tgSum("Respaldo");if(!a)return b();a.id=a.id||"tg-ap";return tgBox("#tg-ap",b)()}
-function tgView(v){V.s=null;V.st="n";V.pv=v==="apu"?"a":"p";V.hv="w";V.pf=0;V.t=v==="sub"?"mat":v==="apu"?"pen":v;if(v==="sub")V.s=11;LK="";render();window.scrollTo(0,0)}
+function tgView(v){if(typeof SEMW!=="undefined")SEMW=false;V.s=null;V.st="n";V.pv=v==="apu"?"a":"p";V.hv="w";V.pf=0;V.t=v==="sub"?"mat":v==="apu"?"pen":v;if(v==="sub")V.s=11;LK="";render();window.scrollTo(0,0)}
 function tourStart(){if(TG)return;cm();var o=document.createElement("div");o.id="tg";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Recorrido guiado");
 o.innerHTML='<div class="tg-h"></div><div class="tg-c"></div>';document.body.appendChild(o);
 TG={i:0,el:o,S:S,DB:DB,V:JSON.stringify(V),y:window.scrollY,cm:CMPH,t:[]};
@@ -4111,37 +4113,15 @@ function addBox(){
   });
   d.appendChild(x);d.appendChild(more);
 }
-function lock(v){
-  if(document.getElementById("updLock"))return;
-  var o=document.createElement("div");o.id="updLock";
-  o.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg,#0b0b0b)";
-  var n=v.notas?'<div class="mu" style="white-space:pre-line;font-size:.9rem;margin:10px 0 0;text-align:left">'+v.notas.replace(/</g,"&lt;")+'</div>':"";
-  o.innerHTML='<div class="card" style="width:100%;max-width:420px;margin:0"><h2 style="margin:0 0 6px">Actualización obligatoria</h2><p class="mu" style="margin:0">Hay una versión nueva ('+v.version+'). Debes actualizar para seguir usando la app. Tus datos no se pierden.</p>'+n+'<button id="updLockB" style="width:100%;margin-top:16px">Actualizar ahora</button><div id="updLockM" class="msg" style="display:none;margin-top:10px"></div></div>';
-  document.body.appendChild(o);
-  var b=document.getElementById("updLockB"),m=document.getElementById("updLockM");
-  function say(ok,t){m.style.display="block";m.className="msg "+(ok?"ok":"no");m.textContent=t}
-  b.onclick=function(){
-    b.disabled=true;b.textContent="Descargando…";m.style.display="none";
-    install(v).then(function(){b.disabled=false;b.textContent="Actualizar ahora";say(false,"La instalación se canceló. La actualización es obligatoria.")})
-    .catch(function(){b.disabled=false;b.textContent="Reintentar";say(false,"No se pudo descargar. Revisa tu conexión e intenta de nuevo.")});
-  };
-}
 var app=document.getElementById("app");
 if(app)new MutationObserver(addBox).observe(app,{childList:true,subtree:true});
 addBox();
 try{var _t=localStorage.getItem("kx_ver_try");if(_t&&cmp(VER,_t)>=0){localStorage.setItem("kx_ver",VER);localStorage.removeItem("kx_ver_try")}}catch(e){}
-if(window.NATIVE&&NATIVE.otaPick&&VER!=="0")setTimeout(function(){info().then(function(v){
-  if(!(v&&v.version&&cmp(v.version,VER)>0))return;
-  var t="";try{t=localStorage.getItem("kx_ver_try")||""}catch(e){}
-  if(t&&cmp(t,v.version)>=0&&cmp(VER,t)<0&&sessionStorage.getItem("kx_loop"))return;
-  try{if(t)sessionStorage.setItem("kx_loop","1")}catch(e){}
-  lock(v);
-}).catch(function(){})},600);
 })();
 </script>
 <script>
 (function(){
-var NOTE='<p class="mu" style="font-size:.74rem;line-height:1.35;margin:4px 2px 8px">Los promedios pueden variar un poco por el redondeo de cada docente o plataforma.</p>';
+var NOTE='<p class="mu" style="font-size:.74rem;line-height:1.35;margin:4px 2px 88px">Los promedios pueden variar un poco por el redondeo de cada docente o plataforma.</p>';
 var oI=window.vIni,oM=window.vMat;
 if(typeof oI==="function")window.vIni=function(){return oI()+NOTE};
 if(typeof oM==="function")window.vMat=function(){return oM()+NOTE};
